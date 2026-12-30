@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlUla Circulars Desk</title>
+<meta name="claude:search" content="AlUla Circulars Desk is a bilingual English and Arabic compliance dashboard for a football club, laid out like a sports news front page with a deadline score strip, headlines, a scoreboard, and department standings. It archives federation, FIFA, IFAB, AFC, and ministry circulars for two seasons, asks each department to sign in with its own password, lists what must be done, who owns it, and by when, and tracks acknowledgment. Also a regulations register, circular archive, or obligations tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EDE9E6,#06192D);--strip:light-dark(#F7F5F2,#0B2744);--card:light-dark(#fff,#0B2744);--card2:light-dark(#F7F5F2,#10304F);--ink:light-dark(#002142,#EDE9E6);--ink2:light-dark(#2B4360,#CFC9C2);--mut:light-dark(#526276,#A3B0BE);--line:light-dark(#DAD4CC,#1E3F5F);
+--acc:light-dark(#0F5981,#7DBBD8);--accbg:light-dark(#E2EDF3,#163A5C);--bar:light-dark(#0F5981,#5EA4C5);--track:light-dark(#DDE6EC,#1B4366);--sky:#5EA4C5;
+--red:light-dark(#A32222,#F48A8A);--redbg:light-dark(#F9E1E1,#43191D);--amb:light-dark(#7A4E00,#F5C451);--ambbg:light-dark(#FFF0CF,#3A2E0E);--grn:light-dark(#0B6B0B,#6BDC6B);--grnbg:light-dark(#E1F2E1,#14301A);--sh:0 1px 4px light-dark(rgba(0,33,66,.18),rgba(0,0,0,.5))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 Barlow,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+[lang=ar] body{font-family:"IBM Plex Sans Arabic",Barlow,system-ui,sans-serif;line-height:1.65}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.mut{color:var(--mut)}.sm{font-size:13px}.num{font-variant-numeric:tabular-nums}.ltr{direction:ltr;unicode-bidi:isolate}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* score strip */
+#tick{display:flex;background:var(--strip);height:74px;border-bottom:1px solid var(--line)}
+.tp{flex:none;display:flex;align-items:center;padding:0 12px;border-inline-end:1px solid var(--line)}
+.pill{min-height:36px;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:4px 14px;font-weight:600;font-size:13.5px;max-width:100%}
+.tp .pill{width:150px}.ts{flex:1;display:flex;overflow-x:auto;scrollbar-width:none}.ts::-webkit-scrollbar{display:none}
+.tg{flex:none;display:grid;place-items:center;padding:0 13px;font-weight:700;font-size:13px;background:var(--bg);border-inline-end:1px solid var(--line)}
+.tc{flex:none;min-width:168px;max-width:236px;border:0;border-inline-end:1px solid var(--line);background:none;padding:7px 12px;text-align:start;font-size:13px;line-height:1.35;display:grid;align-content:start;gap:2px}.tc:hover{background:var(--card)}
+.tc .h{display:flex;justify-content:space-between;gap:14px;font-weight:700}.tc .h span+span{font-weight:400;color:var(--mut)}.tc.hot .h span+span{color:var(--red);font-weight:600}
+.tc .r{display:flex;justify-content:space-between;gap:12px}.tc .r span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tc .r b{font-variant-numeric:tabular-nums}
+.tc .e{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ta{flex:none;width:44px;border:0;border-inline-start:1px solid var(--line);background:var(--bg);font-size:22px;color:var(--mut)}.ta:hover{color:var(--ink)}[dir=rtl] .ta span{display:inline-block;transform:scaleX(-1)}
+/* main bar */
+#top{position:sticky;top:0;z-index:20}
+.gb{display:flex;align-items:stretch;height:50px;background:#002142;color:#fff;box-shadow:0 2px 4px rgba(0,20,45,.35)}
+.logo{flex:none;display:flex;align-items:center;gap:10px;padding-inline:18px 38px;background:linear-gradient(90deg,#0F5981,#0F5981);color:#fff;text-decoration:none;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);font:700 21px/1 "Barlow Condensed","IBM Plex Sans Arabic",sans-serif;white-space:nowrap}
+[dir=rtl] .logo{clip-path:polygon(0 0,100% 0,100% 100%,22px 100%)}.logo img{height:42px;width:auto}[lang=ar] .logo{font-size:18px}
+#nav{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;padding-inline:4px}#nav::-webkit-scrollbar{display:none}
+#nav a{position:relative;flex:none;display:flex;align-items:center;padding:0 13px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}#nav a:hover{background:rgba(94,164,197,.22)}
+#nav a[aria-current]::after{content:"";position:absolute;bottom:0;left:50%;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--subc,var(--bg))}
+.gr{flex:none;display:flex;align-items:center;gap:10px;padding-inline:8px 16px}
+.gr input{width:300px;height:36px;border-radius:20px;border:1px solid rgba(237,233,230,.35);background:rgba(237,233,230,.12);color:#fff;padding:4px 16px;font-size:16px}.gr input::placeholder{color:rgba(237,233,230,.75)}
+.gr button{flex:none;height:36px;border-radius:20px;border:1px solid rgba(237,233,230,.45);background:none;color:#fff;padding:0 14px;font-weight:600}
+#sub{display:flex;background:var(--card);box-shadow:var(--sh);overflow-x:auto;scrollbar-width:none;padding-inline:18px}#sub:empty{display:none}#sub::-webkit-scrollbar{display:none}
+#sub b{flex:none;display:flex;align-items:center;gap:8px;padding-inline-end:16px;margin:11px 0;margin-inline-end:6px;border-inline-end:1px solid var(--line);font-size:15px}
+#sub button{flex:none;height:46px;border:0;background:none;padding:0 11px;border-bottom:3px solid transparent;border-top:3px solid transparent;font-size:15px;font-weight:500}#sub button:hover{color:var(--acc)}#sub button[aria-pressed=true]{border-bottom-color:var(--bar);font-weight:700}
+.ic{flex:none;width:20px;height:20px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:square}
+/* page */
+main{max-width:1260px;margin:0 auto;padding:16px 20px 50px;outline:0}
+.g3{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:20px;align-items:start}.g2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}.col{display:grid;gap:10px}
+.card{background:var(--card);border-radius:12px;padding:14px 16px}.card>h2,.ct{font-size:15px;line-height:1.35;font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.ct{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.ct a{font-size:13px;font-weight:600}
+.ql a,.ql button{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:6px 0;background:none;border:0;border-bottom:1px dotted var(--line);text-align:start;font-size:14px;color:inherit;text-decoration:none}.ql>:last-child{border-bottom:0}.ql>:hover .t{text-decoration:underline}.ql .t{flex:1}.ql .v{font-size:13px;color:var(--mut)}
+.hl>button{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;text-align:start;font-size:14px;line-height:1.35;font-weight:500}[lang=ar] .hl>button{line-height:1.6}.hl>:last-child{border-bottom:0}.hl>button:hover .t{text-decoration:underline}.hl small{display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px}
+.promo{background:#002142 url(assets/leopard.webp) center/300px;background-blend-mode:soft-light;color:#fff;text-align:center;border-radius:12px;padding:20px 16px}.promo b{display:block;font:700 25px/1.05 "Barlow Condensed","IBM Plex Sans Arabic",sans-serif;margin-bottom:14px}[lang=ar] .promo b{font-size:20px;line-height:1.45}
+.btn{min-height:36px;border:1px solid var(--bar);border-radius:20px;background:none;color:var(--acc);padding:5px 20px;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{background:var(--accbg)}
+.btn.pri{background:#0F5981;border-color:#0F5981;color:#fff}.btn.pri:hover{background:#0b4767}.promo .btn{background:#fff;border-color:#fff;color:#002142;width:100%}.btn[hidden]{display:none}.btn:disabled{opacity:.55;cursor:default}
+.lead0{padding:0;overflow:hidden}.pic{display:block;width:100%;height:clamp(170px,23vw,270px);border:0;border-bottom:3px solid var(--bar);background:#002142 url(assets/rail.jpg) 50% 29%/cover}[dir=rtl] .pic{transform:scaleX(-1)}
+.lead0 .bd{padding:14px 16px 6px}.lead0 h1{font-size:25px;line-height:1.22;font-weight:700;text-wrap:balance}[lang=ar] .lead0 h1{line-height:1.45;font-size:23px}.lead0 h1+p{margin-top:5px;font-size:15px;color:var(--ink2)}
+.meta{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;color:var(--mut);margin-top:5px;align-items:center}
+.story{display:grid;grid-template-columns:150px minmax(0,1fr);border-radius:12px;overflow:hidden;box-shadow:var(--sh);margin:14px 0;background:var(--card)}
+.tile{background:#0F5981 url(assets/leopard.webp) center/260px;background-blend-mode:soft-light;color:#fff;display:grid;align-content:center;justify-items:center;text-align:center;padding:12px 8px;font-size:14px;font-weight:600}.tile b{font:700 58px/1 "Barlow Condensed",sans-serif}
+.story .in2{padding:12px 14px;display:grid;gap:8px;align-content:space-between}.story h3{font-size:17px;line-height:1.3;font-weight:700}[lang=ar] .story h3{line-height:1.55;font-size:16px}
+.act .tx{font-weight:600;font-size:15px}
+.foot2{border-top:1px dotted var(--line);text-align:center;padding:11px 0;font-weight:700}
+.bul{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:2px 0 14px;font-size:14px}.bul button{background:none;border:0;padding:4px 0;text-align:start;color:var(--ink2)}.bul button::before{content:"· ";font-weight:700}.bul button:hover{text-decoration:underline}
+.score{padding:0 0 16px;overflow:hidden}.band{background:linear-gradient(90deg,#0F5981,#002142);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:3px 12px}[dir=rtl] .band{background:linear-gradient(270deg,#0F5981,#002142)}
+.sr3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:12px 16px}.sr3>div{display:flex;align-items:center;gap:14px}.sr3>div:first-child{justify-content:flex-end}.sr3 span{font-weight:600;font-size:16px;line-height:1.3}.sr3 b{font:700 44px/1 Barlow;font-variant-numeric:tabular-nums}.sr3 .mid{text-align:center;font-weight:700;display:block}.sr3 .mid small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+.k4{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:10px;padding:2px 16px 16px}.k4 a{box-shadow:var(--sh);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.35;font-weight:500}.k4 a:hover{background:var(--card2)}.k4 b{display:block;font:700 28px/1.1 Barlow}
+.pb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 16px}
+.lk{background:none;border:0;padding:0;color:var(--acc);text-decoration:none;text-align:start;font-weight:500}.lk:hover{text-decoration:underline}
+.tag{display:inline-flex;border-radius:5px;padding:1px 8px;font-size:13px;font-weight:600;background:var(--card2);color:var(--ink2);white-space:nowrap}
+.tag.g{background:var(--grnbg);color:var(--grn)}.tag.a{background:var(--ambbg);color:var(--amb)}.tag.r{background:var(--redbg);color:var(--red)}.tag.b{background:var(--accbg);color:var(--acc)}
+select{border:1px solid var(--line);background:var(--card)}
+.st{width:100%;min-height:36px;border:1px solid var(--bar);border-radius:20px;color:var(--acc);padding:4px 12px;font-weight:600;font-size:14px}.st[data-v=done]{background:var(--grnbg);color:var(--grn);border-color:transparent}.st[data-v=prog]{background:var(--ambbg);color:var(--amb);border-color:transparent}.st:disabled{opacity:.7}
+.pt{font-size:28px;line-height:1.2;font-weight:700}[lang=ar] .pt{font-size:25px;line-height:1.45}.phd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:20px;overflow:hidden}.seg button{border:0;background:none;padding:0 16px;min-height:36px;font-weight:600;font-size:14px;border-radius:20px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.dates{display:flex;overflow-x:auto;margin-top:10px;scrollbar-width:thin}.dates button{flex:1 0 92px;border:0;background:none;padding:8px 6px 10px;font-size:14px;line-height:1.3;color:var(--mut);border-bottom:3px solid transparent}.dates button small{display:block;font-size:13px}.dates button:hover{color:var(--ink)}.dates button[aria-pressed=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--bar)}
+.gh{font-size:16px;font-weight:700;padding-bottom:10px;border-bottom:1px dotted var(--line)}
+.act{display:grid;grid-template-columns:96px minmax(0,1fr) 250px 160px;gap:16px;padding:14px 0;border-bottom:1px dotted var(--line);align-items:start}.act:last-child{border-bottom:0;padding-bottom:2px}
+.act .who{border-inline-start:1px solid var(--line);padding-inline-start:14px;font-size:13.5px}.act.nw{grid-template-columns:96px minmax(0,1fr) 160px}
+.due b{display:block;font:700 28px/1 Barlow;font-variant-numeric:tabular-nums}.due{font-size:13px;color:var(--mut)}.due.hot b{color:var(--red)}.due.warm b{color:var(--amb)}
+table{border-collapse:collapse;width:100%}th{font-size:13px;font-weight:700;text-align:start;padding:8px 10px;border-block:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;vertical-align:top}tbody tr:nth-child(even) td{background:var(--card2)}tbody tr:hover td{background:var(--accbg)}
+td .lk{color:var(--ink);font-weight:600;font-size:15px}
+.stand td,.stand th{text-align:center;font-variant-numeric:tabular-nums;vertical-align:middle;padding-block:7px}.stand td:nth-child(2),.stand th:nth-child(2){text-align:start;border-inline-end:1px solid var(--line);white-space:nowrap}.stand td:first-child{color:var(--mut);width:34px}.stand .lk{display:flex;gap:10px;align-items:center;min-height:30px}.stand td.s,.stand th.s{background:var(--accbg)}
+.stand+.gh,.gh.mt{margin-top:24px;border:0}
+.mx th.v{height:148px;vertical-align:bottom;padding:0 0 8px;white-space:normal;text-align:center}.mx th.v span{writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);display:inline-block;max-height:138px;line-height:1.15}
+.mx td{text-align:center;padding:5px 4px}.mx td.name,.mx th.name{text-align:start;position:sticky;inset-inline-start:0;background:var(--card);min-width:250px;max-width:330px;z-index:1}.mx tr:nth-child(even) td.name{background:var(--card2)}
+.ck{width:30px;height:30px;border-radius:50%;border:0;background:transparent;font-weight:700;font-size:15px;line-height:1}.ck.k{background:var(--accbg);color:var(--acc)}.ck.o{background:var(--bar);color:light-dark(#fff,#002142)}.ck.y{background:var(--grnbg);color:var(--grn)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin:12px 0;align-items:center}.lg .ck{display:inline-grid;place-items:center;width:24px;height:24px;margin-inline-end:6px}
+.gap{padding:12px 0;border-bottom:1px dotted var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.gap:last-child{border-bottom:0}.gap b{font-size:15.5px}
+.empty{padding:34px 10px;text-align:center;color:var(--mut)}
+.ftr{max-width:1260px;margin:0 auto;padding:0 20px 30px;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 20px}
+.live{display:inline-flex;align-items:center;gap:6px}.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#A79078}.live.on::before{background:#0ca30c}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(760px,100vw);max-width:none;height:100dvh;max-height:none;margin:0;margin-inline-start:auto;box-shadow:0 0 60px rgba(0,20,45,.45)}dialog::backdrop{background:rgba(0,20,45,.6)}
+dialog.form{height:auto;max-height:92dvh;margin:auto;border-radius:12px;width:min(560px,94vw)}
+.dh{position:sticky;top:0;z-index:2;background:#002142;border-bottom:3px solid var(--sky);color:#EDE9E6;padding:18px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.dh h2{color:#fff;font-size:22px;line-height:1.28}[lang=ar] .dh h2{line-height:1.5}.dh .btn{align-self:start;color:#fff;border-color:rgba(237,233,230,.5)}.dh .btn:hover{background:rgba(94,164,197,.3)}
+.db{padding:20px 24px 40px;display:grid;gap:22px}.db h3{font-size:15px;font-weight:700}.db>div>h3{margin-bottom:8px}.lead{font-size:16px}.why{background:var(--accbg);border-radius:12px;padding:12px 16px;font-weight:500}
+.dep{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px}.dep button{min-height:46px;text-align:start;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:7px 14px;display:grid}.dep button[aria-pressed=true]{background:var(--grnbg);border-color:transparent}.dep small{font-size:13px;color:var(--mut)}
+.da{border-bottom:1px dotted var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:8px 14px;align-items:start}.da .in{grid-column:1/-1;width:100%;font-size:14.5px}
+.in,.fg select{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 12px;font-size:16px}
+.fls a{display:block;padding:8px 0;border-bottom:1px dotted var(--line);overflow-wrap:anywhere}
+.fg{display:grid;gap:12px;padding:20px 24px 24px}.fg label{display:grid;gap:4px;font-weight:600}
+.toast{position:fixed;inset-block-end:20px;inset-inline:0;margin:auto;width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);border-radius:20px;padding:10px 20px;font-weight:500;z-index:99}
+@media(max-width:1130px){.g3{grid-template-columns:minmax(0,1fr) 290px}.g3>.L{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.gr input{width:170px}}
+@media(max-width:900px){.g3,.g2{grid-template-columns:minmax(0,1fr)}.g3>.L{grid-row:auto;order:3;grid-template-columns:minmax(0,1fr)}.act,.act.nw{grid-template-columns:78px minmax(0,1fr)}.act .who,.act>:last-child{grid-column:2}.act .who{border:0;padding:0}
+.gb{flex-wrap:wrap;height:auto}.logo{height:46px}.gr{flex:1;padding-inline:0 12px;justify-content:flex-end}.gr input{width:100%;max-width:260px}#nav{order:3;flex:0 0 100%;height:44px;border-top:1px solid rgba(237,233,230,.18)}html{scroll-padding-top:100px}}
+@media(max-width:600px){main{padding:10px 10px 40px}.card{padding:12px 14px}.lead0,.score{padding-inline:0}.lead0,.score{padding-top:0}.logo span{display:none}.logo{padding-inline:12px 32px}.tp{padding:0 8px}.tp .pill{width:112px}.story{grid-template-columns:92px minmax(0,1fr)}.tile b{font-size:42px}.k4{grid-template-columns:1fr 1fr}.bul{grid-template-columns:1fr}.sr3{gap:10px;padding-inline:10px}.sr3>div{gap:8px}.sr3 b{font-size:34px}.sr3 span{font-size:14px}
+.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td,.stack tbody tr:nth-child(even) td{display:block;padding:3px 0;background:none}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:13px}.stack td:empty{display:none}
+.stand th.o,.stand td.o{display:none}.stand td,.stand th{padding-inline:5px;white-space:normal}.stand td:nth-child(2){white-space:normal}.da{grid-template-columns:minmax(0,1fr)}.mx td.name,.mx th.name{min-width:140px;max-width:140px}.db,.dh{padding-inline:16px}}
+.late{color:var(--red);font-weight:600}.note{background:var(--ambbg);color:var(--amb);border-radius:10px;padding:9px 13px;font-weight:500}
+/* sign in */
+#gate{min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(rgba(0,33,66,.35),rgba(0,33,66,.78)),#002142 url(assets/rail.jpg) 50% 30%/cover}
+#gate form{width:min(430px,100%);background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,10,25,.5)}
+.gt{display:flex;align-items:center;justify-content:space-between;background:#002142;padding-inline-end:16px}.gt .logo{height:62px}.gt .logo img{height:52px}.gt button{height:36px;border-radius:20px;border:1px solid rgba(237,233,230,.45);background:none;color:#fff;padding:0 14px;font-weight:600}
+.gf{display:grid;gap:14px;padding:22px 24px 24px}.gf h1{font-size:25px;line-height:1.25}[lang=ar] .gf h1{line-height:1.5;font-size:23px}.gf label{display:grid;gap:5px;font-weight:600}.gf select.in,.gf .in{width:100%;min-height:46px}.gf .shw{display:flex;gap:9px;align-items:center;font-weight:500;min-height:30px}.shw input{width:18px;height:18px;accent-color:#0F5981}
+.gf .btn{min-height:46px;font-size:16px}.err{background:var(--redbg);color:var(--red);border-radius:10px;padding:9px 13px;font-weight:500}
+body.locked #tick,body.locked #top,body.locked main,body.locked .ftr{display:none}body:not(.locked) #gate{display:none}
+.me{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;max-width:210px;line-height:1.25}
+.rs{display:inline-flex;align-items:center;min-height:36px;font-weight:600}.stamp{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.me{max-width:112px;font-size:13px}.me .ic{display:none}.gr{gap:6px}.gr button{padding:0 11px}}
+</style>
+</head>
+<body class="locked">
+<section id="gate"><form id="gf"><div class="gt"><span class="logo"><img src="assets/crest.png" alt="AlUla SC" width="42" height="52"><b data-i="title">Circulars Desk</b></span><button type="button" id="lang2">العربية</button></div>
+<div class="gf"><h1 data-i="gH">Sign in to your department</h1>
+<label><span data-i="dept">Department</span><select class="in" id="g-dept" required><option value="CHIEF">Chief Executive Officer</option><option value="SEC">Football Secretariat</option><option value="REG">Professionalism and Registration</option><option value="MEN">Men’s First Team</option><option value="WOM">Women’s Football</option><option value="ACA">Youth Teams and Academy</option><option value="OPS">Football Operations</option><option value="MED">Medical</option><option value="FIN">Finance</option><option value="LEG">Legal</option><option value="GRC">Governance, Risk, and Compliance</option><option value="HR">Human Resources</option><option value="LOG">Procurement and Logistics</option><option value="COM">Media and Communications</option><option value="MKT">Commercial and Marketing</option><option value="CEO">CEO Office</option></select></label>
+<label><span data-i="gP">Password</span><input class="in ltr" id="g-password" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false" required></label>
+<label class="shw"><input type="checkbox" id="g-show"><span data-i="gS">Show password</span></label>
+<p class="err" id="g-err" role="alert" hidden></p>
+<button class="btn pri" id="g-go" data-i="gB">Sign in</button>
+<p class="mut sm" data-i="gN">Each department sees only its own circulars and actions. Ask the CEO Office if you need your password.</p></div></form></section>
+<section id="tick" aria-label="Deadlines"></section>
+<header id="top"><div class="gb"><a class="logo" href="#overview"><img src="assets/crest.png" alt="AlUla SC" width="34" height="42"><span data-i="title">Circulars Desk</span></a><nav id="nav" aria-label="Views"></nav><div class="gr"><label class="sr" for="q" data-i="search">Search circulars, numbers, and actions</label><input id="q" type="search" autocomplete="off"><button id="lang" type="button">العربية</button><button id="out" type="button" data-i="gO">Sign out</button></div></div><div id="sub" role="group" aria-label="Sections"></div></header>
+<main id="main" tabindex="-1"><p class="mut">Loading the register…</p></main>
+<footer class="ftr"><span class="live" id="live"></span><span id="foot"></span></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<dialog id="add" class="form" aria-labelledby="at"><div class="dh"><h2 id="at" data-i="addT">Register a new circular</h2><button class="btn" type="button" id="addx" data-i="close">Close</button></div>
+<form class="fg" id="af"><p class="mut" data-i="addP"></p>
+<label><span data-i="fT">Subject</span><input class="in" id="nt" required maxlength="240"></label>
+<label><span data-i="fR">Number</span><input class="in" id="nr" maxlength="40"></label>
+<label><span data-i="fD">Date on the circular</span><input class="in" id="nd" type="date" required></label>
+<label><span data-i="fI">Issuer</span><select id="ni"><option>SAFF</option><option>FDL</option><option>FIFA</option><option>AFC</option><option>IFAB</option><option>MoS</option></select></label>
+<label><span data-i="fU">Link to the file</span><input class="in ltr" id="nu" type="url" placeholder="https://"></label>
+<button class="btn pri" id="ns" data-i="fS">Add to the register</button></form></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem('cd.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('cd.'+k,v)}catch{}}};
+let ar=store.get('lang')==='ar',D=null,db=null,usr=null,canW=null,names={},view='overview',q='';
+const ST={},AK={};let IN=[],SY=null;
+const F={tdept:'',when:'',season:'',issuer:'',status:'',dept:'',adept:'',akind:'',astat:'',rule:0,ddept:''};
+try{Object.assign(F,JSON.parse(store.get('f')||'{}'))}catch{}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DP={},DPN=x=>DP[x[0]]=[x[1],x[2]];
+const L=p=>Array.isArray(p)?p[ar?1:0]:p;
+const T={title:['Circulars Desk','مكتب التعاميم'],sub:['Regulations and compliance','اللوائح والالتزام'],search:['Search circulars, numbers, and actions','ابحث في التعاميم والأرقام والإجراءات'],
+overview:['Overview','نظرة عامة'],circulars:['Circulars','التعاميم'],actions:['Actions','الإجراءات'],departments:['Departments','الإدارات'],rulebook:['Rulebook','الدليل السريع'],gaps:['Archive gaps','فجوات الأرشيف'],
+close:['Close','إغلاق'],keyd:['Key dates ahead','المواعيد القادمة'],actnow:['Dated actions, soonest first','الإجراءات المؤرخة حسب الأقرب'],allact:['All actions','كل الإجراءات'],load:['Actions confirmed by department','الإجراءات المؤكدة لكل إدارة'],next:['Rules that start in later seasons','قواعد تبدأ في المواسم القادمة'],latest:['Latest circulars','أحدث التعاميم'],
+due30:['actions due in 30 days','إجراءات تستحق خلال 30 يومًا'],unconf:['actions not yet confirmed','إجراءات لم تؤكد بعد'],acks:['department acknowledgments pending','إقرارات اطلاع معلقة'],gapk:['high-priority archive gaps','فجوات أرشيف عالية الأولوية'],
+own:['Owner','المسؤول'],with:['With','بالتعاون مع'],circ:['Circular','التعميم'],date:['Date','التاريخ'],num:['Number','الرقم'],iss:['Issuer','الجهة'],stat:['Status','الحالة'],when:['When','الموعد'],act:['Action','الإجراء'],season:['Season folder','مجلد الموسم'],dept:['Department','الإدارة'],kind:['Type','النوع'],all:['All','الكل'],
+clear:['Clear filters','مسح عوامل التصفية'],none:['Nothing matches these filters.','لا توجد نتائج مطابقة لعوامل التصفية.'],shown:['shown','معروض'],of:['of','من'],
+sum:['Summary','الملخص'],why:['What it means for AlUla','الأثر على النادي'],todo:['What must be done','المطلوب تنفيذه'],who:['Who must be aware','الإدارات المعنية بالاطلاع'],ackH:['Press a department once it has read the circular.','اضغط على الإدارة عند اطلاعها على التعميم.'],rel:['Related documents','وثائق مرتبطة'],files:['Source files on SharePoint','الملفات الأصلية على SharePoint'],dup:['duplicate','مكرر'],pages:['pages','صفحة'],withheld:['File link withheld: personal medical information.','حُجب رابط الملف: معلومات طبية شخصية.'],
+noact:['No club action. Keep for reference.','لا يوجد إجراء مطلوب؛ للحفظ والرجوع.'],note:['Evidence or note','الدليل أو الملاحظة'],read:['Acknowledged','تم الاطلاع'],unread:['Not acknowledged','لم يُطلع'],owns:['owns an action','مسؤول عن إجراء'],supby:['Replaced by','حل محله'],sup:['Replaces','يحل محل'],see:['See also','انظر أيضًا'],
+add:['Register a new circular','تسجيل تعميم جديد'],addT:['Register a new circular','تسجيل تعميم جديد'],addP:['The entry appears for everyone at once, marked “Awaiting summary”, until its summary and actions are added.','يظهر التعميم للجميع فورًا بحالة «بانتظار التلخيص» حتى يُضاف ملخصه وإجراءاته.'],fT:['Subject','الموضوع'],fR:['Number','الرقم'],fD:['Date on the circular','تاريخ التعميم'],fI:['Issuer','الجهة'],fU:['Link to the file','رابط الملف'],fS:['Add to the register','إضافة إلى السجل'],await:['Awaiting summary','بانتظار التلخيص'],del:['Remove','حذف'],del2:['Press again to remove','اضغط مجددًا للحذف'],
+mxT:['Who must be aware of what','من يجب أن يطلع على ماذا'],mxP:['Documents in force or taking effect. Press a cell to record that the department has read the document.','الوثائق السارية أو القادمة. اضغط على الخانة لتسجيل اطلاع الإدارة.'],lgk:['Must be aware','يلزم الاطلاع'],lgo:['Owns an action','مسؤول عن إجراء'],lgy:['Acknowledged','تم الاطلاع'],
+copy:['Copy brief','نسخ الموجز'],copied:['Brief copied. Paste it into an email or message.','نُسخ الموجز. يمكن لصقه في رسالة.'],ncopy:['Copying was blocked by the browser.','منع المتصفح النسخ.'],brief:['Department brief','موجز الإدارة'],toread:['Must be aware of','يجب الاطلاع على'],
+on:['Live: updates are shared','مباشر: التحديثات مشتركة'],off:['Read only: status is not connected','للقراءة: الحالة غير متصلة'],conn:['Connecting…','جارٍ الاتصال…'],saved:['Saved','تم الحفظ'],nosave:['Not saved. You need Contributor access to update this page.','لم يُحفظ. يلزم منحك صلاحية المساهم لتحديث الصفحة.'],
+today:['Today','اليوم'],tmr:['Tomorrow','غدًا'],src:['Source','المصدر'],asof:['Register read from Tamer Soliman’s folder on','قُرئ السجل من مجلد تامر سليمان بتاريخ'],prop:['Department assignments are proposed and await CEO confirmation.','توزيع الإدارات مقترح بانتظار اعتماد الرئيس التنفيذي.'],
+miss:['Missing from the folder','وثائق ناقصة من المجلد'],conf:['Rules that disagree','قواعد متعارضة'],file:['Filing problems','ملاحظات الحفظ'],by:['by','بواسطة'],someone:['a colleague','أحد الزملاء'],open1:['Open','فتح'],gH:['Sign in to your department','تسجيل دخول الإدارة'],gP:['Password','كلمة المرور'],gS:['Show password','إظهار كلمة المرور'],gB:['Sign in','دخول'],gW:['Checking…','جارٍ التحقق…'],gN:['Each department sees only its own circulars and actions. Ask the CEO Office if you need your password.','تطّلع كل إدارة على تعاميمها وإجراءاتها فقط. للحصول على كلمة المرور يُرجى التواصل مع مكتب الرئيس التنفيذي.'],gO:['Sign out','خروج'],gX:['That password does not match the selected department.','كلمة المرور لا تطابق الإدارة المختارة.'],gE:['The desk could not be reached. Check your connection and try again.','تعذر الاتصال. يُرجى التحقق من الاتصال والمحاولة مجددًا.'],gC:['This browser cannot open the protected desk. Use an up-to-date browser.','لا يدعم هذا المتصفح فتح المكتب المحمي. يُرجى استخدام متصفح حديث.'],sin:['Signed in as','تم الدخول باسم'],mine:['My department','إدارتي'],ups:['Upcoming actions','الإجراءات القادمة'],heads:['Top headlines','أبرز العناوين'],alld:['All departments','كل الإدارات'],full:['Next dates','المواعيد التالية'],conf1:['Confirmed','مؤكد'],open2:['Open','مفتوح'],promo:['New circular? Put it on the desk.','وصل تعميم جديد؟ سجّله في المكتب.'],reg:['Register it','تسجيل التعميم'],stand:['Standings','الترتيب'],standT:['Compliance standings','ترتيب الالتزام'],who2:['Who must know','من يجب أن يطلع'],fb:['Football sector','قطاع كرة القدم'],corp:['Corporate departments','الإدارات المساندة'],cO:['Actions','الإجراءات'],cC:['Confirmed','المؤكد'],cP:['In progress','قيد التنفيذ'],cN:['Open','المفتوح'],cD:['Due in 30 days','خلال 30 يومًا'],cR:['To read','للاطلاع'],cA:['Read','تم الاطلاع'],cL:['Actions left','المتبقي'],sortn:['Most open actions first. Press a department for its brief.','الأكثر إجراءات مفتوحة أولًا. اضغط على الإدارة لعرض موجزها.'],reads:['Read this circular','عرض التعميم']};
+const t=k=>L(T[k]);
+const SL={active:[['In force','سارٍ'],'g'],upcoming:[['Takes effect later','يسري لاحقًا'],'b'],superseded:[['Replaced','مُستبدل'],''],closed:[['Closed','منتهٍ'],''],info:[['Reference','للعلم'],''],draft:[['Draft','مسودة'],'a'],verify:[['Confirm edition','يلزم التحقق'],'r'],restricted:[['Restricted','مقيّد'],'r'],await:[T.await,'a']};
+const KL={due:['Dated','مؤرخ'],rec:['Recurring','متكرر'],std:['Standing rule','قاعدة مستمرة'],past:['Date passed: confirm','انقضى موعده: يلزم التأكيد']};
+const AL={open:['Not confirmed','غير مؤكد'],prog:['In progress','قيد التنفيذ'],done:['Confirmed','مؤكد'],na:['Not applicable','لا ينطبق']};
+const ISS={SAFF:['SAFF','الاتحاد السعودي'],FIFA:['FIFA','الاتحاد الدولي'],AFC:['AFC','الاتحاد الآسيوي'],IFAB:['IFAB','مجلس IFAB'],MoS:['Ministry of Sport','وزارة الرياضة'],FDL:['First Division League','رابطة الدرجة الأولى']};
+const pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)};
+const tod=()=>{const d=new Date;return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const left=s=>Math.round((pd(s)-tod())/864e5);
+const MA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],MOE=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fd=s=>{if(!s)return'–';const d=pd(s);return ar?`${d.getDate()} ${MA[d.getMonth()]} ${d.getFullYear()}م`:`${MOE[d.getMonth()].slice(0,3)} ${d.getDate()}, ${d.getFullYear()}`};
+const inD=n=>n===0?t('today'):n===1?t('tmr'):n<0?(ar?`قبل ${dAr(-n)}`:`${-n} days ago`):(ar?`بعد ${dAr(n)}`:`in ${n} days`);
+const dAr=n=>n===1?'يوم':n===2?'يومين':n<=10?`${n} أيام`:`${n} يومًا`;
+const DEPT=[["CHIEF", "Chief Executive Officer", "الرئيس التنفيذي"], ["SEC", "Football Secretariat", "سكرتارية كرة القدم"], ["REG", "Professionalism and Registration", "الاحتراف وتسجيل اللاعبين"], ["MEN", "Men’s First Team", "الفريق الأول للرجال"], ["WOM", "Women’s Football", "كرة القدم النسائية"], ["ACA", "Youth Teams and Academy", "الفئات السنية والأكاديمية"], ["OPS", "Football Operations", "عمليات كرة القدم"], ["MED", "Medical", "الإدارة الطبية"], ["FIN", "Finance", "الإدارة المالية"], ["LEG", "Legal", "الإدارة القانونية"], ["GRC", "Governance, Risk, and Compliance", "الحوكمة والمخاطر والالتزام"], ["HR", "Human Resources", "الموارد البشرية"], ["LOG", "Procurement and Logistics", "المشتريات والخدمات اللوجستية"], ["COM", "Media and Communications", "الإعلام والاتصال"], ["MKT", "Commercial and Marketing", "التسويق والشؤون التجارية"], ["CEO", "CEO Office", "مكتب الرئيس التنفيذي"]];DEPT.forEach(x=>DPN(x));let R={},ACT=[],ME='',FULL=false,KEY={},subs=[];const mine=a=>FULL||a.o===ME;const srcL=a=>ar&&a.srcAr||a.src;
+const dn=c=>L(DP[c]);
+const IC={SEC:'M5 3h10l4 4v14H5zM8 12h8M8 16h8',REG:'M4 5h16v14H4zM8 11h.01M12 10h5M7 15h10',MEN:'M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3-4 3z',WOM:'M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3-4 3zM12 11v6M9 14h6',ACA:'M2 9l10-5 10 5-10 5zM6 11v5l6 3 6-3v-5',OPS:'M3 5h18v14H3zM12 5v14M3 9h4v6H3M21 9h-4v6h4',MED:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',FIN:'M3 6h18v12H3zM12 10v4M6 9v6M18 9v6',LEG:'M12 3v18M7 21h10M4 7h16M4 7l-2 7h5zM20 7l-3 7h5z',GRC:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4',HR:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-4h14v4M17 4v7M20 21v-4',PRO:'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19h.01M17 19h.01',LOG:'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19h.01M17 19h.01',COM:'M3 10v5h4l8 4V6l-8 4zM19 9v7',MKT:'M4 20V10M10 20V4M16 20v-8M21 20H3',CEO:'M5 21V4h14v17M3 21h18M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4'};
+const ic=c=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[c]||IC.SEC}"/></svg>`;
+const isOpen=a=>!['done','na'].includes(as(a.id));
+const as=id=>Object.hasOwn(AL,ST[id]?.s||'')?ST[id].s:'open';
+const fresh=r=>r.auto&&-left(r.auto)<=7?`<span class="tag b">${ar?'جديد':'New'}</span>`:'';
+const syncT=()=>{const a=+SY?.at;if(!a)return'';const old=Date.now()-a>30*36e5;return`<p class="sm ${old||SY.ok===false?'late':'mut'}">${ar?'آخر فحص للمجلد':'Folder last checked'}: ${new Date(a).toLocaleString(ar?'ar-SA-u-ca-gregory-nu-latn':'en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${SY.ok===false?(ar?' (لم يكتمل)':' (not completed)'):''}</p>`};
+const inforce=()=>D.recs.filter(r=>['active','upcoming','verify'].includes(r.status));
+const tag=(s)=>`<span class="tag ${SL[s][1]}">${esc(L(SL[s][0]))}</span>`;
+const byId=id=>ACT.find(a=>a.id===id);
+const stamp=id=>ST[id]?.at&&DP[ST[id].d]?`<div class="stamp">${esc(dn(ST[id].d))} · ${new Date(+ST[id].at).toLocaleDateString(ar?'ar-SA-u-ca-gregory-nu-latn':'en-US',{month:'short',day:'numeric'})}</div>`:'';
+const sel=(id)=>!mine(byId(id))?`<div><span class="rs"><span class="tag ${{done:'g',prog:'a'}[as(id)]||''}">${esc(L(AL[as(id)]))}</span></span>${stamp(id)}</div>`:`<div><select class="st" data-act="${id}" data-v="${as(id)}" aria-label="${esc(t('stat'))}" ${canW===false||!db?'disabled':''}>${Object.keys(AL).map(k=>`<option value="${k}" ${as(id)===k?'selected':''}>${esc(L(AL[k]))}</option>`).join('')}</select>${stamp(id)}</div>`;
+const recB=(id,txt)=>`<button class="lk" type="button" data-rec="${id}">${esc(txt||L(R[id].t))}</button>`;
+const hit=(...a)=>{if(!q)return true;const s=a.flat(9).join(' ').toLowerCase();return q.toLowerCase().split(/\s+/).every(w=>s.includes(w))};
+
+const sg=(k,arr)=>`<div class="seg" role="group">${arr.map(o=>`<button type="button" data-set="${k}" data-to="${o[0]}" aria-pressed="${F[k]===o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
+const mon=s=>(ar?MA:MOE)[pd(s).getMonth()];
+function ticker(){const f=F.tdept,g={};
+ D.ev.forEach(e=>{if(left(e[0])>=0&&(!f||R[e[3]]?.depts.includes(f)))(g[e[0]]??={e:null,a:[]}).e=e});
+ ACT.filter(a=>mine(a)&&a.due&&a.k==='due'&&(left(a.due)>=0||isOpen(a))&&(!f||a.o===f)).forEach(a=>(g[a.due]??={e:null,a:[]}).a.push(a));
+ let pm='';const old=$('.ts')?.scrollLeft;
+ $('#tick').innerHTML=`<div class="tp">${FULL?`<label class="sr" for="f-tdept">${t('dept')}</label><select class="pill" id="f-tdept" data-f="tdept"><option value="">${t('full')}</option>${depO().map(o=>`<option value="${o[0]}" ${f===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`:`<span class="me">${ic(ME)}${esc(dn(ME))}</span>`}</div><div class="ts">${Object.keys(g).sort().map(d=>{const x=g[d],n=left(d),by={};x.a.forEach(a=>{(by[a.o]??=[0,0])[1]++;if(!isOpen(a))by[a.o][0]++});const rows=Object.entries(by).slice(0,2),m=mon(d);const h=m!==pm?`<div class="tg">${m}</div>`:'';pm=m;
+  return`${h}<button type="button" class="tc ${n<=7?'hot':''}" ${x.a.length?`data-when="${d}"`:`data-rec="${x.e[3]}"`} title="${esc(x.e?(ar?x.e[2]:x.e[1]):L(x.a[0].t))}"><span class="h"><span>${ar?`${pd(d).getDate()} ${m}`:`${m.slice(0,3)} ${pd(d).getDate()}`}</span><span>${esc(inD(n))}</span></span>${rows.length?rows.map(r=>`<span class="r"><span>${esc(dn(r[0]))}</span><b class="ltr">${r[1][0]}/${r[1][1]}</b></span>`).join(''):`<span class="e">${esc(ar?x.e[2]:x.e[1])}</span>`}</button>`}).join('')||`<p class="mut" style="padding:26px 16px">${ar?'لا توجد مواعيد لهذه الإدارة.':'No dates ahead for this department.'}</p>`}</div><button type="button" class="ta" data-more aria-label="${ar?'المزيد':'More dates'}"><span>›</span></button>`;
+ if(old)$('.ts').scrollLeft=old}
+function subnav(){let h='';const b=(k,v,l,on)=>`<button type="button" data-set="${k}" data-to="${v}" aria-pressed="${on}">${esc(l)}</button>`;
+ if(view==='circulars')h=`<b>${ic('SEC')}${t('circulars')}</b>`+b('status','',t('all'),!F.status)+Object.keys(SL).filter(k=>k!=='await').map(k=>b('status',k,L(SL[k][0]),F.status===k)).join('');
+ if(view==='departments'&&FULL)h=`<b>${ic('GRC')}${t('departments')}</b>`+b('ddept','',t('stand'),!F.ddept)+b('ddept','_m',t('who2'),F.ddept==='_m')+D.dept.map(d=>b('ddept',d[0],dn(d[0]),F.ddept===d[0])).join('');
+ if(view==='rulebook')h=`<b>${ic('LEG')}${t('rulebook')}</b>`+D.rules.map((r,i)=>`<button type="button" data-rule="${i}" aria-pressed="${i===F.rule}">${esc(L(r.t))}</button>`).join('');
+ const e=$('#sub'),x=e.scrollLeft;e.innerHTML=h;e.scrollLeft=x;document.documentElement.style.setProperty('--subc',h?'var(--card)':'var(--bg)')}
+const heads=n=>`<section class="card"><div class="ct"><span>${t('heads')}</span><a href="#circulars">${t('all')}</a></div><div class="hl">${[...D.recs].filter(r=>r.date&&r.status!=='restricted').sort((a,b)=>a.date<b.date?1:-1).slice(0,n).map(r=>`<button type="button" data-rec="${r.id}"><span class="t">${esc(L(r.t))}</span><small class="num">${fd(r.date)} · ${esc(L(ISS[r.issuer]))} ${fresh(r)}</small></button>`).join('')}</div>${syncT()}${D.uerr?`<p class="late sm">${ar?'تعذر تحميل أحدث التعاميم. يُرجى إعادة تسجيل الدخول.':'The newest circulars could not be loaded. Sign in again.'}</p>`:''}</section>`;
+const gapC=()=>!D.gaps.some(g=>g[1]==='high')?'':`<section class="card"><div class="ct"><span>${t('gaps')}</span><a href="#gaps">${t('all')} (${D.gaps.length})</a></div><div class="hl">${D.gaps.filter(g=>g[1]==='high').map(g=>`<button type="button" ${g[7]?`data-rec="${g[7]}"`:'data-go="gaps"'}><span class="t">${esc(ar?g[3]:g[2])}</span><small>${esc(t(g[0]))}</small></button>`).join('')}</div></section>`;
+function overview(){
+ const OWN=ACT.filter(mine),dated=OWN.filter(a=>a.due&&a.k==='due'&&isOpen(a)).sort((a,b)=>a.due<b.due?-1:1);
+ const ev=D.ev.filter(e=>left(e[0])>=0),w=ev.find(e=>e[3]==='C23')||ev[0];
+ const n30=dated.filter(a=>left(a.due)<=30).length,un=OWN.filter(isOpen).length;
+ let need=0;inforce().forEach(r=>r.depts.forEach(d=>{if(!AK[r.id+'__'+d])need++}));
+ let h1='',p='',rec='C01',by=[],n=0,lab='';
+ if(w){n=left(w[0]);by=OWN.filter(a=>a.k==='due'&&a.due<=w[0]);const k=by.filter(isOpen).length;lab=ar?w[2]:w[1];const jan=w[0]==='2027-01-03';rec=jan&&R.C01?'C01':w[3];
+  h1=jan?(ar?`تفتح فترة التسجيل الشتوية ${n===0?'اليوم':inD(n)}`:`The winter registration window opens ${n===0?'today':n===1?'tomorrow':inD(n)}`):`${lab}: ${inD(n)}`;
+  p=ar?`${k} من الإجراءات المؤرخة غير المؤكدة يستحق بحلول ذلك الموعد.`:`${k} dated ${k===1?'action is':'actions are'} still unconfirmed for that date.`;
+  if(!k&&!FULL)p=ar?'لا توجد على إدارتكم إجراءات مؤرخة مفتوحة قبل هذا الموعد.':'Your department has no open dated action before then.';if(jan&&R.C01)p+=ar?' ولا يستطيع النادي تسجيل لاعب جديد دون شهادة الكفاءة المالية السارية حتى 31 أكتوبر 2026م.':' AlUla cannot register a new player without a financial efficiency certificate covering the period to October 31, 2026.'}
+ if(!w){h1=ar?`${un} من إجراءات الإدارة لم تؤكد بعد`:`${un} ${un===1?'action':'actions'} not yet confirmed`;p=dn(ME);rec=''}
+ const fin=dated.filter(a=>a.r===rec),top=(fin.length?fin:dated).slice(0,2),rest=dated.filter(a=>!top.includes(a)),done=by.filter(a=>!isOpen(a)).length,r=R[rec];
+ const kp=[[n30,'due30','actions'],[un,'unconf','actions'],[need,'acks','departments'],...(D.gaps.length?[[D.gaps.filter(g=>g[1]==='high').length,'gapk','gaps']]:[])];
+ return`<div class="g3"><div class="col L">${FULL?`<section class="promo"><b>${t('promo')}</b><button class="btn" type="button" data-add ${canW===false||!db?'disabled':''}>${t('reg')}</button></section>`:''}
+ <section class="card"><h2>${t('departments')}</h2><div class="ql">${D.dept.map(d=>{const m=ACT.filter(a=>a.o===d[0]&&as(a.id)!=='na');return`<button type="button" data-dept="${d[0]}">${ic(d[0])}<span class="t">${esc(dn(d[0]))}</span><span class="v num ltr">${m.filter(a=>as(a.id)==='done').length}/${m.length}</span></button>`}).join('')}</div></section>
+ ${D.rules.length?`<section class="card"><h2>${t('rulebook')}</h2><div class="ql">${D.rules.map((x,i)=>`<button type="button" data-rule="${i}">${ic({windows:'REG',squads:'MEN',lead:'SEC',matchday:'OPS',licenses:'ACA',u23:'FIN'}[x.id])}<span class="t">${esc(L(x.t))}</span></button>`).join('')}</div></section>`:''}</div>
+ <div class="col C"><section class="card lead0"><div class="pic" role="img" aria-label="${ar?'نمر العلا':'AlUla leopard'}"></div><div class="bd"><h1>${esc(h1)}</h1><p>${esc(p)}</p>${r?`<div class="meta"><span class="num">${fd(r.date)}</span><span>${esc(L(ISS[r.issuer]))}${r.ref?` <span class="num ltr">${esc(r.ref)}</span>`:''}</span>${recB(rec,t('reads'))}</div>`:''}
+ ${top.map(a=>`<article class="story"><div class="tile"><span>${mon(a.due)}</span><b>${pd(a.due).getDate()}</b><span>${esc(inD(left(a.due)))}</span></div><div class="in2"><div><h3>${esc(L(a.t))}</h3><div class="meta"><b>${esc(dn(a.o))}</b><span>${t('src')}: ${esc(srcL(a))}</span></div></div><div style="max-width:190px">${sel(a.id)}</div></div></article>`).join('')||OWN.filter(isOpen).slice(0,4).map(a=>actRow(a)).join('')||`<p class="empty">${ar?'لا توجد إجراءات مؤرخة مفتوحة.':'No dated actions are open.'}</p>`}
+ <div class="foot2"><a href="#actions">${t('allact')} (${ACT.length})</a></div></div></section>
+ ${w?`<section class="card score"><div class="band">${esc(lab)} · ${fd(w[0])}</div><div class="sr3"><div><span>${t('conf1')}</span><b>${done}</b></div><div class="mid">${esc(inD(n))}<small>${ar?'إجراءات تستحق بحلول الموعد':'actions due by then'}</small></div><div><b>${by.length-done}</b><span>${t('open2')}</span></div></div>
+ <div class="k4">${kp.map(k=>`<a href="#${k[2]}"><b>${k[0]}</b>${esc(t(k[1]))}</a>`).join('')}</div><div class="pb"><a class="btn pri" href="#actions">${t('actions')}</a><button class="btn" type="button" data-dept="">${t(FULL?'stand':'mine')}</button>${D.rules.length?`<a class="btn" href="#rulebook">${t('rulebook')}</a>`:''}</div></section>`:''}
+ ${rest.length?`<section class="card"><h2>${t('ups')}</h2>${rest.slice(0,7).map(a=>actRow(a)).join('')}</section>`:''}
+ </div><div class="col R">${heads(8)}${gapC()}${D.evs.length?`<section class="card"><h2>${t('next')}</h2><div class="hl">${D.evs.map(e=>`<button type="button" data-rec="${e[3]}"><span class="t">${esc(ar?e[2]:e[1])}</span><small class="ltr" style="text-align:start">${e[0]}</small></button>`).join('')}</div></section>`:''}</div></div>`}
+function dueCell(a){if(!a.due)return`<div class="due">${esc(L(a.when)||L(KL[a.k]))}</div>`;const n=left(a.due),o=!['done','na'].includes(as(a.id));
+ return`<div class="due ${o&&a.k==='due'&&n<=7?'hot':o&&n<=35&&n>=0?'warm':''}">${a.k==='past'?`<span class="tag a">${esc(ar?'انقضى':'Passed')}</span>`:n===0?`<b>${t('today')}</b>`:`<b>${Math.abs(n)}</b>${ar?(n<0?'الأيام المنقضية':'الأيام المتبقية'):(n<0?'days late':n===1?'day left':'days left')}`}<br><span class="num">${fd(a.due)}</span></div>`}
+function actRow(a,full){const w=a.when&&a.due?`<span>${esc(L(a.when))}</span>`:'';return full===1?`<div class="act">${dueCell(a)}<div><div class="tx">${esc(L(a.t))}</div>${ST[a.id]?.n?`<div class="sm">${esc(ST[a.id].n)}</div>`:''}<div class="meta">${w}<span>${t('src')}: ${esc(srcL(a))}</span></div></div><div class="who"><b>${esc(dn(a.o))}</b>${a.sup.length?`<div class="mut">${t('with')} ${a.sup.map(s=>esc(dn(s))).join(ar?'؛ ':'; ')}</div>`:''}<div style="margin-top:4px">${recB(a.r)}</div></div>${sel(a.id)}</div>`:`<div class="act nw">${dueCell(a)}<div><div class="tx">${esc(L(a.t))}</div><div class="meta"><b>${esc(dn(a.o))}</b>${recB(a.r)}${w}</div></div>${sel(a.id)}</div>`}
+const opt=(k,lab,arr)=>!FULL&&/dept$/.test(k)?'':`<label><span class="sr">${esc(lab)}</span><select class="pill" id="f-${k}" data-f="${k}"><option value="">${esc(lab)}: ${t('all')}</option>${arr.map(o=>`<option value="${o[0]}" ${F[k]===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select></label>`;
+const depO=()=>D.dept.map(d=>[d[0],L([d[1],d[2]])]);
+const cnt=(n,m)=>`<span class="mut">${ar?`المعروض ${n} من ${m}`:`${n} of ${m} shown`}</span>`;
+const noRes=()=>`<div class="empty"><p>${t('none')}</p><p style="margin-top:10px"><button class="btn" type="button" data-clear>${t('clear')}</button></p></div>`;
+function circulars(){
+ const rs=D.recs.filter(r=>(!F.season||r.folder===F.season)&&(!F.issuer||r.issuer===F.issuer)&&(!F.status||r.status===F.status)&&(!F.dept||r.depts.includes(F.dept))&&hit(r.t,r.s,r.w,r.ref,r.date,r.issuer,L(ISS[r.issuer]),r.files.map(i=>D.files[i].n))).sort((a,b)=>(a.date||'0')<(b.date||'0')?1:-1);
+ const ins=(F.season||F.status||F.dept)?[]:IN.filter(x=>hit(x.t,x.ref,x.date)&&(!F.issuer||x.iss===F.issuer));
+ return`<div class="col"><section class="card"><div class="phd"><h1 class="pt">${F.status?esc(L(SL[F.status][0])):t('circulars')}</h1><button class="btn pri" type="button" ${FULL?'':'hidden'} data-add ${canW===false||!db?'disabled':''}>${t('add')}</button></div>
+ <div class="fl">${sg('season',[['',t('all')],['2026/27','2026/27'],['2025/26','2025/26']])}${opt('issuer',t('iss'),Object.keys(ISS).map(k=>[k,L(ISS[k])]))}${opt('dept',t('dept'),depO())}<button class="btn" type="button" data-clear>${t('clear')}</button></div></section>
+ <section class="card"><p style="margin-bottom:6px">${cnt(rs.length,D.recs.length)}</p>${rs.length+ins.length?`<table class="stack"><thead><tr><th scope="col">${t('circ')}</th><th scope="col">${t('date')}</th><th scope="col">${t('num')}</th><th scope="col">${t('iss')}</th><th scope="col">${t('stat')}</th><th scope="col">${t('actions')}</th></tr></thead><tbody>${ins.map(x=>`<tr><td><b>${esc(x.t)}</b><div class="meta">${/^https:\/\//.test(x.url||'')?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${t('open1')}</a>`:''}<span>${t('by')} ${esc(names[x.by]||t('someone'))}</span><button class="lk" type="button" data-del="${esc(x.id)}">${t('del')}</button></div></td><td class="num">${esc(/^\d{4}-\d\d-\d\d$/.test(x.date)?fd(x.date):'')}</td><td class="num">${esc(x.ref)}</td><td>${esc(L(ISS[x.iss]||x.iss))}</td><td>${tag('await')}</td><td></td></tr>`).join('')}${rs.map(r=>{const d=r.acts.filter(a=>as(a.id)==='done').length;return`<tr class="go"><td>${recB(r.id)}<div class="mut sm">${esc(L(r.w))}</div></td><td class="num" style="white-space:nowrap">${fd(r.date)}</td><td class="num" data-l="${t('num')}"><span class="ltr">${esc(r.ref)||'–'}</span></td><td>${esc(L(ISS[r.issuer]))}</td><td>${tag(r.status)} ${fresh(r)}</td><td class="num" data-l="${t('actions')}">${r.acts.length?`<span class="ltr">${d} / ${r.acts.length}</span>`:'–'}</td></tr>`}).join('')}</tbody></table>`:noRes()}</section></div>`}
+function actions(){
+ const o={due:0,past:1,rec:2,std:3},ds=[...new Set(ACT.filter(a=>a.k==='due').map(a=>a.due))].sort();
+ if(F.when&&!KL[F.when]&&!ds.includes(F.when))F.when='';
+ const m=ACT.filter(a=>(!F.when||(KL[F.when]?a.k===F.when:a.k==='due'&&a.due===F.when))&&(!F.adept||a.o===F.adept||a.sup.includes(F.adept))&&(!F.astat||as(a.id)===F.astat)&&hit(a.t,a.src,R[a.r].t,R[a.r].ref,DP[a.o],a.when||'')).sort((a,b)=>o[a.k]-o[b.k]||(a.due||'').localeCompare(b.due||''));
+ const gk=a=>a.k==='due'?a.due:a.k,gs=[...new Set(m.map(gk))],bt=(v,l,x)=>`<button type="button" data-set="when" data-to="${v}" aria-pressed="${F.when===v}">${esc(l)}<small class="num">${esc(x)}</small></button>`;
+ return`<div class="col"><section class="card"><h1 class="pt">${t('actions')}</h1><div class="dates">${bt('',t('all'),ACT.length)}${ds.map(d=>bt(d,inD(left(d)),ar?`${pd(d).getDate()} ${mon(d)}`:`${mon(d).slice(0,3)} ${pd(d).getDate()}`)).join('')}${['past','rec','std'].map(k=>bt(k,L({past:['Date passed','انقضى موعده'],rec:KL.rec,std:['Standing','مستمرة']}[k]),ACT.filter(a=>a.k===k).length)).join('')}</div>
+ <div class="fl">${opt('adept',t('dept'),depO())}${opt('astat',t('stat'),Object.keys(AL).map(k=>[k,L(AL[k])]))}<button class="btn" type="button" data-clear>${t('clear')}</button>${cnt(m.length,ACT.length)}</div></section>
+ ${gs.map(g=>{const x=m.filter(a=>gk(a)===g);return`<section class="card"><h2 class="gh">${esc(KL[g]?L(KL[g]):fd(g))} <span class="mut num">${x.length}</span></h2>${x.map(a=>actRow(a,1)).join('')}</section>`}).join('')||`<section class="card">${noRes()}</section>`}</div>`}
+function standings(){const FB=['SEC','REG','MEN','WOM','ACA','OPS','MED'];
+ const row=c=>{const a=ACT.filter(x=>x.o===c&&as(x.id)!=='na'),n=k=>a.filter(x=>as(x.id)===k).length,rd=inforce().filter(r=>r.depts.includes(c));return{c,o:a.length,d:n('done'),p:n('prog'),n:n('open'),s:a.filter(x=>x.k==='due'&&isOpen(x)&&left(x.due)<=30).length,r:rd.length,k:rd.filter(r=>AK[r.id+'__'+c]).length}};
+ const tb=(ttl,cs,i)=>`<h2 class="gh mt">${ttl}</h2><table class="stand"><thead><tr><th scope="col"><span class="sr">#</span></th><th scope="col">${t('dept')}</th><th scope="col" class="s">${t('cL')}</th><th scope="col" class="o">${t('cC')}</th><th scope="col" class="o">${t('cP')}</th><th scope="col" class="o">${t('cO')}</th><th scope="col">${t('cD')}</th><th scope="col" class="o">${t('cR')}</th><th scope="col" class="o">${t('cA')}</th></tr></thead><tbody>${cs.map(row).sort((a,b)=>(b.n+b.p)-(a.n+a.p)||b.s-a.s).map((x,i)=>`<tr><td>${i+1}</td><td><button type="button" class="lk" data-dept="${x.c}">${ic(x.c)}${esc(dn(x.c))}</button></td><td class="s"><b>${x.n+x.p}</b></td><td class="o">${x.d}</td><td class="o">${x.p}</td><td class="o">${x.o}</td><td ${x.s?'style="color:var(--red);font-weight:700"':''}>${x.s||'–'}</td><td class="o">${x.r}</td><td class="o">${x.k}</td></tr>`).join('')}</tbody></table>`;
+ const all=D.dept.map(d=>d[0]);
+ return`<div class="g2"><section class="card"><h1 class="pt">${t('standT')} <span class="ltr">2026/27</span></h1><p class="mut" style="margin-top:4px">${t('sortn')}</p>${tb(t('fb'),all.filter(c=>FB.includes(c)))}${tb(t('corp'),all.filter(c=>!FB.includes(c)))}</section><div class="col">${heads(6)}${gapC()}</div></div>`}
+function matrix(){const rs=inforce().filter(r=>hit(r.t,r.ref));
+ return`<section class="card"><h1 class="pt">${t('mxT')}</h1><p class="mut">${t('mxP')}</p><div class="lg"><span><span class="ck k">•</span>${t('lgk')}</span><span><span class="ck o">◆</span>${t('lgo')}</span><span><span class="ck y">✓</span>${t('lgy')}</span></div>
+ <div class="scroll" id="mxs"><table class="mx"><thead><tr><th class="name" scope="col">${t('circ')}</th>${D.dept.map(d=>`<th class="v" scope="col"><span>${esc(dn(d[0]))}</span></th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr><td class="name">${recB(r.id)}</td>${D.dept.map(d=>`<td>${r.depts.includes(d[0])?ackB(r.id,d[0]):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`}
+function departments(){const c=FULL?F.ddept:ME;if(c==='_m')return matrix();if(!DP[c])return standings();
+ const mr=inforce().filter(r=>r.depts.includes(c)),ma=ACT.filter(a=>a.o===c).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
+ return`<div class="g2"><section class="card"><div class="phd" style="padding-bottom:10px;border-bottom:1px solid var(--line)"><h1 class="pt">${esc(dn(c))}</h1><button class="btn" type="button" data-copy="${c}">${t('copy')}</button></div>${ma.map(a=>actRow(a)).join('')||`<p class="empty">${ar?'لا توجد إجراءات مسندة لهذه الإدارة؛ دورها الاطلاع والمساندة.':'This department owns no action. Its role is to be aware and support.'}</p>`}</section>
+ <section class="card"><div class="ct"><span>${t('toread')}</span><span class="mut num">${mr.filter(r=>AK[r.id+'__'+c]).length}/${mr.length}</span></div>${mr.map(r=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><div>${recB(r.id)}</div>${ackB(r.id,c)}</div>`).join('')}</section></div>`}
+function ackB(r,d,wide){const y=!!AK[r+'__'+d],o=R[r].acts.some(a=>a.o===d);return`<button type="button" class="ck ${y?'y':o?'o':'k'}" data-ack="${r}__${d}" aria-pressed="${y}" title="${esc(dn(d))}: ${esc(y?t('read'):t('unread'))}${o?' – '+esc(t('owns')):''}" aria-label="${esc(dn(d))}: ${esc(y?t('read'):t('unread'))}" ${canW===false||!db?'disabled':''}>${y?'✓':o?'◆':'•'}</button>`}
+function rulebook(){const g=D.rules[F.rule]||D.rules[0];
+ const c=(v)=>{if(typeof v==='string'){if(/^\d{4}-\d\d-\d\d$/.test(v))return`<span class="num">${fd(v)}</span>`;if(v[0]==='@')return recB(v.slice(1),L(ISS[R[v.slice(1)].issuer])+(R[v.slice(1)].ref?' '+R[v.slice(1)].ref:''));if(DP[v])return esc(dn(v));return`<span class="num ltr">${esc(v)}</span>`}return esc(L(v))};
+ return`<div class="col"><section class="card"><h1 class="pt">${esc(L(g.t))}</h1>${(D.rnote?.[g.id]||[]).map(i=>`<p class="note" style="margin-top:10px">${ar?'صدر تعميم أحدث قد يغيّر هذه الجداول':'A newer circular may change these tables'}: ${recB(i)}</p>`).join('')}</section>${g.tabs.map(b=>`<section class="card"><div class="phd" style="margin-bottom:10px"><h2 style="font-size:16px">${esc(L(b.t))}</h2>${b.src?`<span class="sm">${t('src')}: ${recB(b.src)}</span>`:''}</div><table class="stack"><thead><tr>${b.cols.map(x=>`<th scope="col">${esc(L(x))}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((v,i)=>`<td ${i?`data-l="${esc(L(b.cols[i]))}"`:'style="font-weight:600"'}>${c(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>${b.note?`<p class="mut" style="margin-top:10px">${esc(L(b.note))}</p>`:''}</section>`).join('')}</div>`}
+function gaps(){return`<div class="g2"><div class="col"><section class="card"><h1 class="pt">${t('gaps')}</h1></section>${['miss','conf','file'].map(k=>{const g=D.gaps.filter(x=>x[0]===k&&hit(x.slice(2)));return g.length?`<section class="card"><h2>${t(k)} <span class="mut num">${g.length}</span></h2>${g.map(x=>`<div class="gap"><div><b>${esc(ar?x[3]:x[2])}</b><p class="mut">${esc(ar?x[5]:x[4])}</p><div class="meta"><span>${t('own')}: ${esc(dn(x[6]))}</span>${x[7]?recB(x[7]):''}</div></div><span><span class="tag ${x[1]==='high'?'r':x[1]==='med'?'a':''}">${esc(L({high:['High','عالية'],med:['Medium','متوسطة'],low:['Low','منخفضة']}[x[1]]))}</span></span></div>`).join('')}</section>`:''}).join('')||noRes()}</div><div class="col">${heads(8)}</div></div>`}
+const V={overview,circulars,actions,departments,rulebook,gaps};
+let cur=null;
+function drawer(id,keep){const r=R[id];if(!r)return;cur=id;const d=$('#dlg'),sc=keep?d.scrollTop:0;
+ const rel=Object.entries(r.rel).filter(([,v])=>Array.isArray(v)).map(([k,v])=>`<p>${t({superseded_by:'supby',supersedes:'sup',see:'see'}[k])}: ${v.map(x=>recB(x)).join(ar?'، ':', ')}</p>`).join('');
+ d.innerHTML=`<div class="dh"><div><h2 id="dt">${esc(L(r.t))}</h2><div class="meta" style="color:rgba(237,233,230,.85)"><span class="num">${fd(r.date)}</span>${r.ref?`<span class="num ltr">${esc(r.ref)}</span>`:''}<span>${esc(L(ISS[r.issuer]))}</span><span class="ltr">${r.folder}</span>${tag(r.status)}</div></div><button class="btn" type="button" data-x>${t('close')}</button></div>
+ <div class="db">${r.auto?`<p class="note">${ar?`أُضيف ولُخّص آليًا بتاريخ ${fd(r.auto)}. يُرجى مراجعة الأصل قبل الاعتماد عليه.`:`Added and summarized automatically on ${fd(r.auto)}. Check the original before relying on it.`}</p>`:''}<div><h3>${t('sum')}</h3><p class="lead">${esc(L(r.s))}</p></div><div class="why"><h3>${t('why')}</h3><p>${esc(L(r.w))}</p></div>
+ <div><h3>${t('todo')}</h3>${r.acts.map(a=>`<div class="da"><div><div class="tx" style="font-weight:500">${esc(L(a.t))}</div><div class="meta"><b>${esc(dn(a.o))}</b>${a.sup.length?`<span>${t('with')} ${a.sup.map(s=>esc(dn(s))).join(ar?'؛ ':'; ')}</span>`:''}</div><div class="meta">${a.due?`<span class="num">${fd(a.due)}</span>`:''}${a.when?`<span>${esc(L(a.when))}</span>`:''}<span>${t('src')}: ${esc(srcL(a))}</span></div></div>${sel(a.id)}<input class="in" data-note="${a.id}" aria-label="${t('note')}" placeholder="${t('note')}" maxlength="400" ${mine(byId(a.id))?'':'readonly'} value="${esc(ST[a.id]?.n||'')}" ${canW===false||!db?'disabled':''}></div>`).join('')||`<p class="mut">${t('noact')}</p>`}</div>
+ <div><h3>${t('who')}</h3><p class="mut sm" style="margin-bottom:8px">${t('ackH')}</p><div class="dep">${r.depts.map(c=>{const k=AK[id+'__'+c],o=r.acts.some(a=>a.o===c);return`<button type="button" data-ack="${id}__${c}" aria-pressed="${!!k}" ${canW===false||!db?'disabled':''}><b>${k?'✓ ':''}${esc(dn(c))}</b><small>${k?`${t('read')}${DP[k.d]?' – '+esc(dn(k.d)):''}${names[k.by]?', '+esc(names[k.by]):''}`:t('unread')}${o?` · ${t('owns')}`:''}</small></button>`}).join('')}</div></div>
+ ${rel?`<div><h3>${t('rel')}</h3>${rel}</div>`:''}
+ <div class="fls"><h3>${t('files')}</h3>${r.status==='restricted'?`<p class="mut">${t('withheld')}</p>`:r.files.map(i=>{const f=D.files[i];return`<a href="${esc(f.u)}" target="_blank" rel="noopener"><bdi>${esc(f.n)}</bdi> <span class="mut sm">${f.pg?`${f.pg} ${t('pages')}`:''}${f.dup!=null?` · ${t('dup')}`:''}</span></a>`}).join('')}</div></div>`;
+ if(!d.open)d.showModal();d.scrollTop=sc}
+const VS=()=>Object.keys(V).filter(k=>!D||(k!=='gaps'||D.gaps.length)&&(k!=='rulebook'||D.rules.length));
+function chrome(){$('#lang2').textContent=ar?'English':'العربية';$$('#g-dept option').forEach(o=>o.textContent=dn(o.value));document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#q').placeholder=t('search');$('#lang').textContent=ar?'English':'العربية';
+ $('#nav').innerHTML=VS().map(k=>`<a href="#${k}" ${k===view?'aria-current="page"':''}>${t(k==='departments'&&!FULL?'mine':k)}</a>`).join('');
+ if(D){ticker();subnav();$('#foot').textContent=`${t('sin')} ${dn(ME)}. ${t('asof')} ${fd(D.asOf)}. ${t('prop')}`}liveT()}
+function liveT(){const e=$('#live');e.className='live'+(db?' on':'');e.textContent=db?t('on'):dbTried?t('off'):t('conn')}
+let dbTried=false;
+function render(){if(!D)return;const a=document.activeElement,id=a&&a.id;chrome();const mx=$('#mxs')?.scrollLeft;$('#main').innerHTML=(COPY?`<p class="note" style="margin-bottom:12px">${ar?'نسخة للاطلاع.':'Viewing copy.'} ${COPY>1?(ar?'حالة الإجراءات كما في':'Statuses as of')+' '+new Date(COPY).toLocaleString(ar?'ar-SA-u-ca-gregory-nu-latn':'en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.':''} <a href="https://claude.ai/artifact/4wTpAj5YHVhByqV3EcuDnk" target="_blank" rel="noopener">${ar?'لتأكيد الإجراءات افتح المكتب المباشر':'Open the live desk to confirm actions'}</a></p>`:'')+V[view]();if(mx&&$('#mxs'))$('#mxs').scrollLeft=mx;if(id&&id.startsWith('f-'))document.getElementById(id)?.focus();if($('#dlg').open&&cur&&!($('#dlg').contains(document.activeElement)&&document.activeElement.dataset.note))drawer(cur,1)}
+let toT;function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;($('#dlg').open?$('#dlg'):$('#add').open?$('#add'):document.body).append(e);clearTimeout(toT);toT=setTimeout(()=>{e.hidden=true;document.body.append(e)},3200)}
+function route(){if(!D)return;const h=location.hash.slice(1);const m=/^doc-([cdn]\d{2,3})$/.exec(h);if(m&&D){if(!view)view='overview';render();drawer(m[1].toUpperCase());return}view=VS().includes(h)?h:'overview';render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+const busy={};
+const ub=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),bu=x=>{let o='';new Uint8Array(x).forEach(c=>o+=String.fromCharCode(c));return btoa(o)},ENC=new TextEncoder,DEC=new TextDecoder,CK={},CC=new Map;
+const kp=p=>p.startsWith('intake')?'intake':p,ck=p=>KEY[p]?CK[p]??=crypto.subtle.importKey('raw',ub(KEY[p]),'AES-GCM',false,['encrypt','decrypt']):null;
+async function seal(p,o){const i=crypto.getRandomValues(new Uint8Array(12));return{i:bu(i),c:bu(await crypto.subtle.encrypt({name:'AES-GCM',iv:i,additionalData:ENC.encode(p)},await ck(p),ENC.encode(JSON.stringify(o))))}}
+async function unseal(p,x){const k=ck(p);if(!k||typeof x?.c!=='string'||typeof x.i!=='string')return null;if(CC.has(x.c))return CC.get(x.c);try{const o=JSON.parse(DEC.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(x.i),additionalData:ENC.encode(p)},await k,ub(x.c))));CC.set(x.c,o);return o}catch{return null}}
+const may=p=>p.startsWith('actions/')?mine(byId(p.slice(8))):p.startsWith('acks/')?FULL||p.endsWith('__'+ME):FULL;
+async function save(path,data){if(!db||!may(path))return;const prev=busy[path]||Promise.resolve();const p=prev.catch(()=>{}).then(async()=>data?db.doc(path).set(await seal(kp(path),{...data,d:ME})):db.doc(path).delete());busy[path]=p;try{await p;toast(t('saved'))}catch(e){if(e&&e.code==='invalid_argument'){canW=false}toast(t('nosave'));sync(1)}}
+let me=null;
+const saveF=()=>store.set('f',JSON.stringify(F));
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const s=b.dataset;
+ if(s.rec){drawer(s.rec)}else if('x'in s){$('#dlg').close()}
+ else if(s.ack){const k=s.ack;if(AK[k])save('acks/'+k,null);else save('acks/'+k,{by:me||'',at:Date.now()})}
+ else if('more'in s){const e=$('.ts');e.scrollBy({left:(ar?-1:1)*e.clientWidth*.7,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else if(s.when){F.when=s.when;saveF();if(view!=='actions')location.hash='actions';else render()}
+ else if(s.go){location.hash=s.go}
+ else if(s.set){F[s.set]=s.to;saveF();render();if(s.set==='ddept')scrollTo(0,0)}
+ else if('dept'in s){F.ddept=s.dept;saveF();if(view!=='departments')location.hash='departments';else render()}
+ else if(s.rule){F.rule=+s.rule;saveF();if(view!=='rulebook')location.hash='rulebook';else render()}
+ else if('clear'in s){for(const k of['season','issuer','status','dept','adept','when','astat'])F[k]='';q='';$('#q').value='';saveF();render()}
+ else if(s.copy){copyBrief(s.copy)}
+ else if(s.del){if(b.dataset.arm)save('intake/'+s.del,null);else{b.dataset.arm=1;b.textContent=t('del2')}}
+ else if('add'in s){$('#add').showModal()}else if(b.id==='addx'){$('#add').close()}
+ else if(b.id==='lang'){ar=!ar;store.set('lang',ar?'ar':'en');gerr();D?render():chrome()}});
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});$('#dlg').addEventListener('close',()=>{cur=null;if(/^#doc-/.test(location.hash))history.replaceState(null,'','#'+view)});
+document.addEventListener('change',e=>{const s=e.target.dataset||{};if(s.f){F[s.f]=e.target.value;saveF();render()}
+ else if(s.act){save('actions/'+s.act,{s:e.target.value,n:ST[s.act]?.n||'',by:me||'',at:Date.now()})}
+ else if(s.note){const v=e.target.value.trim();if(v!==(ST[s.note]?.n||''))save('actions/'+s.note,{s:as(s.note),n:v,by:me||'',at:Date.now()})}});
+let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{q=e.target.value.trim();if(q&&!['circulars','actions','gaps'].includes(view)){view='circulars';history.replaceState(null,'','#circulars')}render()},160)});
+$('#af').addEventListener('submit',async e=>{e.preventDefault();if(!db||!FULL)return;const u=$('#nu').value.trim();$('#ns').disabled=true;try{await db.collection('intake').add(await seal('intake',{t:$('#nt').value.trim(),ref:$('#nr').value.trim(),date:$('#nd').value,iss:$('#ni').value,url:/^https:\/\//.test(u)?u:'',by:me||'',d:ME,at:Date.now()}));$('#af').reset();$('#add').close();toast(t('saved'))}catch{toast(t('nosave'))}$('#ns').disabled=false});
+async function copyBrief(c){const ln=[`${t('title')} – ${dn(c)}`,'',t('todo')+':'];ACT.filter(a=>a.o===c).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).forEach((a,i)=>ln.push(`${i+1}. ${L(a.t)} (${a.due?fd(a.due):L(a.when)||L(KL[a.k])}) [${L(R[a.r].t)}${R[a.r].ref?', '+R[a.r].ref:''}]`));ln.push('',t('toread')+':');inforce().filter(r=>r.depts.includes(c)).forEach(r=>ln.push(`- ${L(r.t)}${r.ref?` (${r.ref})`:''}`));
+ try{await navigator.clipboard.writeText(ln.join('\n'));toast(t('copied'))}catch{toast(t('ncopy'))}}
+let sT;function sync(now){clearTimeout(sT);sT=setTimeout(render,now?0:60)}
+async function people(){if(!usr)return;const ids=[...new Set([...Object.values(AK),...IN].map(x=>x.by).filter(Boolean))];if(!ids.length)return;const ps=await usr.profiles(ids);let ch=false;ids.forEach(i=>{const n=ps[i]?.name||'';if(names[i]!==n){names[i]=n;ch=true}});if(ch)sync()}
+let COPY=0;
+async function copyMode(){const D0=D;try{const x=await fetch('data/status.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),o={actions:{},acks:{},intake:{}};
+ for(const k in o)for(const id in x[k]||{}){const v=await unseal(k==='intake'?k:k+'/'+id,x[k][id]);if(v)o[k][id]=v}
+ if(D!==D0)return;Object.assign(ST,o.actions);Object.assign(AK,o.acks);IN=Object.entries(o.intake).map(([id,v])=>({...v,id}));SY=x.sync||null;COPY=+x.at||1}catch{COPY=1}sync()}
+async function connect(){const c=self.claude;if(!c?.use){dbTried=true;liveT();return copyMode()}
+ c.use('user').then(async u=>{usr=u;if(!u)return;me=await u.id();canW=await u.can('data.write');people();sync()}).catch(()=>{});
+ const S0=D;const x=await c.use('db').catch(()=>null);if(D!==S0)return;dbTried=true;db=x;if(!db){liveT();return}
+ const lost=()=>{db=null;sync()},tick0={},D0=D;
+ const feed=(col,put)=>subs.push(db.collection(col).onSnapshot(async s=>{const n=tick0[col]=(tick0[col]||0)+1,o={};await Promise.all(s.docs.map(async d=>{const v=await unseal(col==='intake'?'intake':col+'/'+d.id,d.data());if(v)o[d.id]=v}));if(n!==tick0[col]||D!==D0)return;put(o);people();sync()},lost));
+ const into=m=>o=>{for(const k in m)delete m[k];Object.assign(m,o)};
+ subs.push(db.doc('sync/last').onSnapshot(s=>{if(D!==D0)return;SY=s.exists?s.data():null;sync()},()=>{}));feed('actions',into(ST));feed('acks',into(AK));if(FULL)feed('intake',o=>IN=Object.entries(o).map(([id,v])=>({...v,id})).sort((a,b)=>String(b.date).localeCompare(String(a.date))));sync()}
+const ses={get(){try{return JSON.parse(sessionStorage.getItem('cd.k')||'null')}catch{return null}},set(v){try{v?sessionStorage.setItem('cd.k',JSON.stringify(v)):sessionStorage.removeItem('cd.k')}catch{}}};
+async function fold(v,code){const d=v.d;d.rnote={};try{const get=p=>fetch(p).then(r=>{if(!r.ok)throw 0;return r.json()}),ix=await get('data/u/index.json');if(!ix.items.length)return;
+ const pk=await crypto.subtle.importKey('pkcs8',ub(v.p),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+ const got=await Promise.all(ix.items.map(async i=>{const x=(await get('data/u/'+i+'.json'))[code];if(!x)return null;const k=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'RSA-OAEP'},pk,ub(x.w)),'AES-GCM',false,['decrypt']);return JSON.parse(DEC.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(x.i),additionalData:ENC.encode(i+':'+code)},k,ub(x.c))))}));
+ for(const u of got.filter(Boolean)){const n=u.rec,by=q=>d.recs.filter(r=>r.id!==n.id&&r.ref&&r.ref===q);d.recs.push(n);Object.assign(d.files,u.files);Object.assign(v.k,u.k);d.ev.push(...u.ev);
+  for(const q of u.replaces)for(const o of by(q)){o.status='superseded';(o.rel.superseded_by??=[]).push(n.id);(n.rel.supersedes??=[]).push(o.id)}
+  for(const q of u.see)for(const o of by(q))(n.rel.see??=[]).push(o.id);
+  if(u.closes.length)d.gaps=d.gaps.filter(g=>!u.closes.some(c=>g[2].includes(c)));for(const g of u.rulebook)(d.rnote[g]??=[]).push(n.id)}
+ d.ev.sort((a,b)=>a[0]<b[0]?-1:1)}catch{d.uerr=1}}
+async function unlock(code,pw,raw){const x=await fetch('data/v/'+code+'.json').then(r=>{if(!r.ok)throw{net:1};return r.json()},()=>{throw{net:1}});
+ if(!raw){const b=await crypto.subtle.importKey('raw',ENC.encode(pw.toUpperCase().replace(/[^A-Z0-9]/g,'')),'PBKDF2',false,['deriveBits']);raw=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:ub(x.s),iterations:600000},b,256)}
+ const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const v=JSON.parse(DEC.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(x.i),additionalData:ENC.encode(code)},k,ub(x.c))));await fold(v,v.as||code);
+ ses.set({c:code,r:bu(raw)});ME=code;FULL=!!v.full;KEY=v.k;D=v.d;R={};ACT=[];if(!FULL)D.dept=D.dept.filter(d=>d[0]===ME);
+ if(store.get('who')!==code){for(const k of['tdept','when','season','issuer','status','dept','adept','astat','ddept'])F[k]='';F.rule=0;saveF()}if(!FULL)F.tdept=F.dept=F.adept='';if(!D.rules[F.rule])F.rule=0;
+ store.set('who',code);D.recs.forEach(r=>{R[r.id]=r;r.acts.forEach(a=>ACT.push({...a,r:r.id}))});document.body.classList.remove('locked');route();connect()}
+function gerr(m){const e=$('#g-err');e.hidden=!m;e.textContent=m||''}
+async function signin(code,pw,raw){gerr();if(!self.crypto?.subtle)return gerr(t('gC'));const b=$('#g-go');b.disabled=true;b.textContent=t('gW');try{await unlock(code,pw,raw);$('#g-password').value=''}catch(e){ses.set(null);D=null;if(!raw||e?.net)gerr(t(e?.net?'gE':'gX'))}b.disabled=false;b.textContent=t('gB')}
+$('#gf').addEventListener('submit',e=>{e.preventDefault();signin($('#g-dept').value,$('#g-password').value)});
+$('#g-show').addEventListener('change',e=>{$('#g-password').type=e.target.checked?'text':'password'});
+$('#out').addEventListener('click',()=>{COPY=0;ses.set(null);subs.forEach(u=>{try{u()}catch{}});subs=[];D=null;R={};ACT=[];KEY={};for(const k in CK)delete CK[k];CC.clear();for(const m of[ST,AK])for(const k in m)delete m[k];IN=[];ME='';q='';$('#q').value='';for(const i of['#main','#tick','#sub','#dlg'])$(i).innerHTML='';document.body.classList.add('locked');$('#g-password').type='password';$('#g-show').checked=false;scrollTo(0,0);$('#g-password').focus()});
+$('#lang2').addEventListener('click',()=>$('#lang').click());
+{const w=store.get('who');if(DP[w])$('#g-dept').value=w}
+chrome();{const x=ses.get();if(x&&DP[x.c]&&self.crypto?.subtle)signin(x.c,'',ub(x.r))}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
