@@ -123,7 +123,7 @@ body.locked #tick,body.locked #top,body.locked main,body.locked .ftr{display:non
 .me{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;max-width:210px;line-height:1.25}
 .rs{display:inline-flex;align-items:center;min-height:36px;font-weight:600}.stamp{font-size:13px;color:var(--mut)}
 @media(max-width:600px){.me{max-width:112px;font-size:13px}.me .ic{display:none}.gr{gap:6px}.gr button{padding:0 11px}}
-</style>
+@media(min-width:1000px) and (max-width:1500px){#q{width:170px!important;min-width:0!important;flex:0 1 170px!important}#nav a{padding-inline:10px!important}}</style>
 </head>
 <body class="locked">
 <section id="gate"><form id="gf"><div class="gt"><span class="logo"><img src="assets/crest.png" alt="AlUla SC" width="42" height="52"><b data-i="title">Circulars Desk</b></span><button type="button" id="lang2">العربية</button></div>
@@ -147,20 +147,28 @@ body.locked #tick,body.locked #top,body.locked main,body.locked .ftr{display:non
 <label><span data-i="fI">Issuer</span><select id="ni"><option>SAFF</option><option>FDL</option><option>FIFA</option><option>AFC</option><option>IFAB</option><option>MoS</option></select></label>
 <label><span data-i="fU">Link to the file</span><input class="in ltr" id="nu" type="url" placeholder="https://"></label>
 <button class="btn pri" id="ns" data-i="fS">Add to the register</button></form></dialog>
+<dialog id="nad" class="form" aria-labelledby="nat"><div class="dh"><h2 id="nat" data-i="nA">Record a notification</h2><button class="btn" type="button" id="nadx" data-i="close">Close</button></div>
+<form class="fg" id="nf"><label><span data-i="dept">Department</span><select id="n-c" required></select></label>
+<label><span data-i="fT">Subject</span><input class="in" id="n-t" required maxlength="240"></label>
+<label><span data-i="nD">Date sent</span><input class="in" id="n-d" type="date" required></label>
+<label><span data-i="nH">Hour sent (Riyadh)</span><input class="in" id="n-h" type="time" required></label>
+<label><span data-i="nK">Names of the recipients</span><input class="in" id="n-to" required maxlength="400"></label><p class="mut sm" data-i="nQ"></p>
+<button class="btn pri" id="n-s" data-i="nS">Add to the log</button></form></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem('cd.'+k)}catch{return null}},set(k,v){try{localStorage.setItem('cd.'+k,v)}catch{}}};
 let ar=store.get('lang')==='ar',D=null,db=null,usr=null,canW=null,names={},view='overview',q='';
-const ST={},AK={};let IN=[],SY=null;
+const ST={},AK={};let IN=[],NT=[],SY=null;const setIN=l=>{IN=l.filter(x=>x.k!=='n');NT=l.filter(x=>x.k==='n')};
 const F={tdept:'',when:'',season:'',issuer:'',status:'',dept:'',adept:'',akind:'',astat:'',rule:0,ddept:''};
 try{Object.assign(F,JSON.parse(store.get('f')||'{}'))}catch{}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DP={},DPN=x=>DP[x[0]]=[x[1],x[2]];
 const L=p=>Array.isArray(p)?p[ar?1:0]:p;
 const T={title:['Circulars Desk','مكتب التعاميم'],sub:['Regulations and compliance','اللوائح والالتزام'],search:['Search circulars, numbers, and actions','ابحث في التعاميم والأرقام والإجراءات'],
-overview:['Overview','نظرة عامة'],circulars:['Circulars','التعاميم'],actions:['Actions','الإجراءات'],departments:['Departments','الإدارات'],rulebook:['Rulebook','الدليل السريع'],gaps:['Archive gaps','فجوات الأرشيف'],
+overview:['Overview','نظرة عامة'],circulars:['Circulars','التعاميم'],actions:['Actions','الإجراءات'],departments:['Departments','الإدارات'],rulebook:['Rulebook','الدليل السريع'],gaps:['Archive gaps','فجوات الأرشيف'],notices:['Notifications','سجل الإشعارات'],
+nT:['Notifications sent to departments','الإشعارات المرسلة إلى الإدارات'],nP:['Emails sent to each department, with the date and hour in Riyadh time. Only the CEO, the CEO Office, and the Football Secretariat can see this page.','الرسائل المرسلة إلى كل إدارة، بالتاريخ والساعة بتوقيت الرياض. لا يطّلع على هذه الصفحة سوى الرئيس التنفيذي ومكتبه وسكرتارية كرة القدم.'],nA:['Record a notification','تسجيل إشعار'],nSent:['Sent','وقت الإرسال'],nTo:['Sent to','المرسل إليهم'],nCc:['Copy','نسخة'],nN:['Notification','الإشعار'],nR:['Response on the desk','التفاعل على المكتب'],nAt:['Attachment','المرفق'],nNo:['None yet','لا يوجد بعد'],nM:['No email on record','لا توجد رسالة مسجلة'],nRd:['read','تعاميم مطّلع عليها'],nCf:['actions updated','إجراءات محدّثة'],nLa:['Latest','آخر تفاعل'],nD:['Date sent','تاريخ الإرسال'],nH:['Hour sent (Riyadh)','ساعة الإرسال (بتوقيت الرياض)'],nK:['Names of the recipients','أسماء المرسل إليهم'],nS:['Add to the log','إضافة إلى السجل'],nQ:['Separate names with a semicolon. Never write a password here.','افصل بين الأسماء بفاصلة منقوطة. لا تُكتب كلمات المرور هنا.'],nDn:['departments notified','إدارة أُشعرت'],
 close:['Close','إغلاق'],keyd:['Key dates ahead','المواعيد القادمة'],actnow:['Dated actions, soonest first','الإجراءات المؤرخة حسب الأقرب'],allact:['All actions','كل الإجراءات'],load:['Actions confirmed by department','الإجراءات المؤكدة لكل إدارة'],next:['Rules that start in later seasons','قواعد تبدأ في المواسم القادمة'],latest:['Latest circulars','أحدث التعاميم'],
 due30:['actions due in 30 days','إجراءات تستحق خلال 30 يومًا'],unconf:['actions not yet confirmed','إجراءات لم تؤكد بعد'],acks:['department acknowledgments pending','إقرارات اطلاع معلقة'],gapk:['high-priority archive gaps','فجوات أرشيف عالية الأولوية'],
 own:['Owner','المسؤول'],with:['With','بالتعاون مع'],circ:['Circular','التعميم'],date:['Date','التاريخ'],num:['Number','الرقم'],iss:['Issuer','الجهة'],stat:['Status','الحالة'],when:['When','الموعد'],act:['Action','الإجراء'],season:['Season folder','مجلد الموسم'],dept:['Department','الإدارة'],kind:['Type','النوع'],all:['All','الكل'],
@@ -278,7 +286,12 @@ function rulebook(){const g=D.rules[F.rule]||D.rules[0];
  const c=(v)=>{if(typeof v==='string'){if(/^\d{4}-\d\d-\d\d$/.test(v))return`<span class="num">${fd(v)}</span>`;if(v[0]==='@')return recB(v.slice(1),L(ISS[R[v.slice(1)].issuer])+(R[v.slice(1)].ref?' '+R[v.slice(1)].ref:''));if(DP[v])return esc(dn(v));return`<span class="num ltr">${esc(v)}</span>`}return esc(L(v))};
  return`<div class="col"><section class="card"><h1 class="pt">${esc(L(g.t))}</h1>${(D.rnote?.[g.id]||[]).map(i=>`<p class="note" style="margin-top:10px">${ar?'صدر تعميم أحدث قد يغيّر هذه الجداول':'A newer circular may change these tables'}: ${recB(i)}</p>`).join('')}</section>${g.tabs.map(b=>`<section class="card"><div class="phd" style="margin-bottom:10px"><h2 style="font-size:16px">${esc(L(b.t))}</h2>${b.src?`<span class="sm">${t('src')}: ${recB(b.src)}</span>`:''}</div><table class="stack"><thead><tr>${b.cols.map(x=>`<th scope="col">${esc(L(x))}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((v,i)=>`<td ${i?`data-l="${esc(L(b.cols[i]))}"`:'style="font-weight:600"'}>${c(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>${b.note?`<p class="mut" style="margin-top:10px">${esc(L(b.note))}</p>`:''}</section>`).join('')}</div>`}
 function gaps(){return`<div class="g2"><div class="col"><section class="card"><h1 class="pt">${t('gaps')}</h1></section>${['miss','conf','file'].map(k=>{const g=D.gaps.filter(x=>x[0]===k&&hit(x.slice(2)));return g.length?`<section class="card"><h2>${t(k)} <span class="mut num">${g.length}</span></h2>${g.map(x=>`<div class="gap"><div><b>${esc(ar?x[3]:x[2])}</b><p class="mut">${esc(ar?x[5]:x[4])}</p><div class="meta"><span>${t('own')}: ${esc(dn(x[6]))}</span>${x[7]?recB(x[7]):''}</div></div><span><span class="tag ${x[1]==='high'?'r':x[1]==='med'?'a':''}">${esc(L({high:['High','عالية'],med:['Medium','متوسطة'],low:['Low','منخفضة']}[x[1]]))}</span></span></div>`).join('')}</section>`:''}).join('')||noRes()}</div><div class="col">${heads(8)}</div></div>`}
-const V={overview,circulars,actions,departments,rulebook,gaps};
+const hm=w=>{const[a,b]=w.slice(11,16).split(':').map(Number);return`${a%12||12}:${String(b).padStart(2,'0')} ${ar?(a<12?'ص':'م'):(a<12?'a.m.':'p.m.')}`};
+const resp=c=>{const a=Object.values(ST).filter(x=>x.d===c),k=Object.values(AK).filter(x=>x.d===c),at=Math.max(0,...[...a,...k].map(x=>+x.at||0));return at?`${ar?`${t('nRd')}: <span class="num">${k.length}</span>، ${t('nCf')}: <span class="num">${a.length}</span>`:`<span class="num">${k.length}</span> ${t('nRd')}, <span class="num">${a.length}</span> ${t('nCf')}`}<div class="mut sm">${t('nLa')}: ${new Date(at).toLocaleString(ar?'ar-SA-u-ca-gregory-nu-latn':'en-US',{timeZone:'Asia/Riyadh',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</div>`:`<span class="mut">${t('nNo')}</span>`};
+function notices(){const all=[...(D.notif||[]),...NT.filter(x=>DP[x.c]&&/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(x.w))].sort((a,b)=>a.w<b.w?1:-1),rs=all.filter(x=>hit(DP[x.c],x.t,x.to,x.cc,x.f,x.w)),ds=D.dept.map(d=>d[0]),no=ds.filter(c=>!all.some(x=>x.c===c)),li=s=>esc(String(s||'').split(/\s*;\s*/).filter(Boolean).join(ar?'، ':', '));
+ return`<div class="col"><section class="card"><div class="phd"><h1 class="pt">${t('nT')}</h1><button class="btn pri" type="button" data-nadd ${canW===false||!db?'disabled':''}>${t('nA')}</button></div><p class="mut" style="margin-top:4px">${t('nP')}</p></section>
+ <section class="card"><p style="margin-bottom:6px"><b class="num">${ds.length-no.length} ${t('of')} ${ds.length}</b> ${t('nDn')}</p>${no.length?`<p class="note" style="margin-bottom:10px">${t('nM')}: ${no.map(c=>esc(dn(c))).join(ar?'؛ ':'; ')}</p>`:''}${rs.length?`<table class="stack"><thead><tr><th scope="col">${t('dept')}</th><th scope="col">${t('nSent')}</th><th scope="col">${t('nN')}</th><th scope="col">${t('nTo')}</th><th scope="col">${t('nR')}</th></tr></thead><tbody>${rs.map(x=>`<tr><td><button class="lk" type="button" data-dept="${x.c}"><b>${esc(dn(x.c))}</b></button></td><td data-l="${t('nSent')}" style="white-space:nowrap"><b class="num">${hm(x.w)}</b> <div class="mut sm num">${fd(x.w.slice(0,10))}</div></td><td data-l="${t('nN')}"><bdi>${esc(x.t)}</bdi>${x.f?`<div class="mut sm">${t('nAt')}: <bdi dir="ltr">${esc(x.f)}</bdi></div>`:''}${x.id?`<div class="sm"><button class="lk" type="button" data-del="${esc(x.id)}">${t('del')}</button></div>`:''}</td><td data-l="${t('nTo')}">${li(x.to)}${x.cc?`<div class="mut sm">${t('nCc')}: ${li(x.cc==='CEO Office'?dn('CEO'):x.cc)}</div>`:''}</td><td data-l="${t('nR')}">${resp(x.c)}</td></tr>`).join('')}</tbody></table>`:noRes()}</section></div>`}
+const V={overview,circulars,actions,departments,notices,rulebook,gaps};
 let cur=null;
 function drawer(id,keep){const r=R[id];if(!r)return;cur=id;const d=$('#dlg'),sc=keep?d.scrollTop:0;
  const rel=Object.entries(r.rel).filter(([,v])=>Array.isArray(v)).map(([k,v])=>`<p>${t({superseded_by:'supby',supersedes:'sup',see:'see'}[k])}: ${v.map(x=>recB(x)).join(ar?'، ':', ')}</p>`).join('');
@@ -289,15 +302,16 @@ function drawer(id,keep){const r=R[id];if(!r)return;cur=id;const d=$('#dlg'),sc=
  ${rel?`<div><h3>${t('rel')}</h3>${rel}</div>`:''}
  <div class="fls"><h3>${t('files')}</h3>${r.status==='restricted'?`<p class="mut">${t('withheld')}</p>`:r.files.map(i=>{const f=D.files[i];return`<a href="${esc(f.u)}" target="_blank" rel="noopener"><bdi>${esc(f.n)}</bdi> <span class="mut sm">${f.pg?`${f.pg} ${t('pages')}`:''}${f.dup!=null?` · ${t('dup')}`:''}</span></a>`}).join('')}</div></div>`;
  if(!d.open)d.showModal();d.scrollTop=sc}
-const VS=()=>Object.keys(V).filter(k=>!D||(k!=='gaps'||D.gaps.length)&&(k!=='rulebook'||D.rules.length));
+const VS=()=>Object.keys(V).filter(k=>!D||(k!=='gaps'||D.gaps.length)&&(k!=='rulebook'||D.rules.length)&&(k!=='notices'||FULL));
 function chrome(){$('#lang2').textContent=ar?'English':'العربية';$$('#g-dept option').forEach(o=>o.textContent=dn(o.value));document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#q').placeholder=t('search');$('#lang').textContent=ar?'English':'العربية';
  $('#nav').innerHTML=VS().map(k=>`<a href="#${k}" ${k===view?'aria-current="page"':''}>${t(k==='departments'&&!FULL?'mine':k)}</a>`).join('');
  if(D){ticker();subnav();$('#foot').textContent=`${t('sin')} ${dn(ME)}. ${t('asof')} ${fd(D.asOf)}. ${t('prop')}`}liveT()}
+const navIn=()=>{const n=$('#nav'),a=n?.querySelector('[aria-current]');if(a){const x=a.getBoundingClientRect(),y=n.getBoundingClientRect();if(x.left<y.left||x.right>y.right)n.scrollLeft+=x.left-y.left-(y.width-x.width)/2}};
 function liveT(){const e=$('#live');e.className='live'+(db?' on':'');e.textContent=db?t('on'):dbTried?t('off'):t('conn')}
 let dbTried=false;
 function render(){if(!D)return;const a=document.activeElement,id=a&&a.id;chrome();const mx=$('#mxs')?.scrollLeft;$('#main').innerHTML=(COPY?`<p class="note" style="margin-bottom:12px">${ar?'نسخة للاطلاع.':'Viewing copy.'} ${COPY>2?(ar?'حالة الإجراءات كما في':'Statuses as of')+' '+new Date(COPY).toLocaleString(ar?'ar-SA-u-ca-gregory-nu-latn':'en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.':''} <a href="${SB.url?HOME:'https://claude.ai/artifact/4wTpAj5YHVhByqV3EcuDnk'}" target="_blank" rel="noopener">${SB.url?(ar?'الحالة المباشرة والتأكيد عبر asccircularsdesk.com':'See live statuses and confirm at asccircularsdesk.com'):(ar?'لتأكيد الإجراءات افتح المكتب المباشر':'Open the live desk to confirm actions')}</a></p>`:'')+V[view]();if(mx&&$('#mxs'))$('#mxs').scrollLeft=mx;if(id&&id.startsWith('f-'))document.getElementById(id)?.focus();if($('#dlg').open&&cur&&!($('#dlg').contains(document.activeElement)&&document.activeElement.dataset.note))drawer(cur,1)}
-let toT;function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;($('#dlg').open?$('#dlg'):$('#add').open?$('#add'):document.body).append(e);clearTimeout(toT);toT=setTimeout(()=>{e.hidden=true;document.body.append(e)},3200)}
-function route(){if(!D)return;const h=location.hash.slice(1);const m=/^doc-([cdn]\d{2,3})$/.exec(h);if(m&&D){if(!view)view='overview';render();drawer(m[1].toUpperCase());return}view=VS().includes(h)?h:'overview';render();scrollTo(0,0)}
+let toT;function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;($('#dlg').open?$('#dlg'):$('#add').open?$('#add'):$('#nad').open?$('#nad'):document.body).append(e);clearTimeout(toT);toT=setTimeout(()=>{e.hidden=true;document.body.append(e)},3200)}
+function route(){if(!D)return;const h=location.hash.slice(1);const m=/^doc-([cdn]\d{2,3})$/.exec(h);if(m&&D){if(!view)view='overview';render();drawer(m[1].toUpperCase());return}view=VS().includes(h)?h:'overview';render();navIn();scrollTo(0,0)}
 addEventListener('hashchange',route);
 const busy={};
 const ub=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),bu=x=>{let o='';new Uint8Array(x).forEach(c=>o+=String.fromCharCode(c));return btoa(o)},ENC=new TextEncoder,DEC=new TextDecoder,CK={},CC=new Map;
@@ -321,12 +335,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  else if(s.copy){copyBrief(s.copy)}
  else if(s.del){if(b.dataset.arm)save('intake/'+s.del,null);else{b.dataset.arm=1;b.textContent=t('del2')}}
  else if('add'in s){$('#add').showModal()}else if(b.id==='addx'){$('#add').close()}
+ else if('nadd'in s){if(!FULL)return;$('#n-c').innerHTML=D.dept.map(d=>`<option value="${d[0]}">${esc(dn(d[0]))}</option>`).join('');$('#nad').showModal()}else if(b.id==='nadx'){$('#nad').close()}
  else if(b.id==='lang'){ar=!ar;store.set('lang',ar?'ar':'en');gerr();D?render():chrome()}});
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});$('#dlg').addEventListener('close',()=>{cur=null;if(/^#doc-/.test(location.hash))history.replaceState(null,'','#'+view)});
 document.addEventListener('change',e=>{const s=e.target.dataset||{};if(s.f){F[s.f]=e.target.value;saveF();render()}
  else if(s.act){save('actions/'+s.act,{s:e.target.value,n:ST[s.act]?.n||'',by:me||'',at:Date.now()})}
  else if(s.note){const v=e.target.value.trim();if(v!==(ST[s.note]?.n||''))save('actions/'+s.note,{s:as(s.note),n:v,by:me||'',at:Date.now()})}});
-let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{q=e.target.value.trim();if(q&&!['circulars','actions','gaps'].includes(view)){view='circulars';history.replaceState(null,'','#circulars')}render()},160)});
+let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{q=e.target.value.trim();if(q&&!['circulars','actions','gaps','notices'].includes(view)){view='circulars';history.replaceState(null,'','#circulars')}render()},160)});
+$('#nf').addEventListener('submit',async e=>{e.preventDefault();if(!db||!FULL)return;$('#n-s').disabled=true;try{await db.collection('intake').add(await seal('intake',{k:'n',c:$('#n-c').value,w:$('#n-d').value+'T'+$('#n-h').value.slice(0,5),t:$('#n-t').value.trim(),to:$('#n-to').value.trim(),by:me||'',d:ME,at:Date.now()}));$('#nf').reset();$('#nad').close();toast(t('saved'))}catch{toast(t('nosave'))}$('#n-s').disabled=false});
 $('#af').addEventListener('submit',async e=>{e.preventDefault();if(!db||!FULL)return;const u=$('#nu').value.trim();$('#ns').disabled=true;try{await db.collection('intake').add(await seal('intake',{t:$('#nt').value.trim(),ref:$('#nr').value.trim(),date:$('#nd').value,iss:$('#ni').value,url:/^https:\/\//.test(u)?u:'',by:me||'',d:ME,at:Date.now()}));$('#af').reset();$('#add').close();toast(t('saved'))}catch{toast(t('nosave'))}$('#ns').disabled=false});
 async function copyBrief(c){const ln=[`${t('title')} – ${dn(c)}`,'',t('todo')+':'];ACT.filter(a=>a.o===c).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).forEach((a,i)=>ln.push(`${i+1}. ${L(a.t)} (${a.due?fd(a.due):L(a.when)||L(KL[a.k])}) [${L(R[a.r].t)}${R[a.r].ref?', '+R[a.r].ref:''}]`));ln.push('',t('toread')+':');inforce().filter(r=>r.depts.includes(c)).forEach(r=>ln.push(`- ${L(r.t)}${r.ref?` (${r.ref})`:''}`));
  try{await navigator.clipboard.writeText(ln.join('\n'));toast(t('copied'))}catch{toast(t('ncopy'))}}
@@ -341,7 +357,7 @@ const FULLS=['CHIEF','CEO','SEC'],okBy=(p,d)=>FULLS.includes(d)||(p.startsWith('
 async function pull(){const D0=D;if(!D0||!RM)return;let rows;try{rows=await rpc('desk_pull',{p_paths:Object.keys(KEY)})}catch(e){if(D===D0){db=null;clearTimeout(pollT);pollT=setTimeout(pull,30000);sync()}return}
  const best={};for(const x of rows){if(typeof x.path!=='string'||!okBy(x.path,x.dept))continue;const o=best[x.path];if(!o||x.at>o.at)best[x.path]=x}
  const n={actions:{},acks:{},intake:{}};for(const p in best){const x=best[p],v=await unseal(kp(p),x),[k,id]=p.split('/');if(v&&!v.off)n[k][id]={...v,d:x.dept,at:Date.parse(x.at)}}
- if(D!==D0)return;db=RM;for(const[m,o]of[[ST,n.actions],[AK,n.acks]]){for(const k in m)delete m[k];Object.assign(m,o)}IN=Object.entries(n.intake).map(([id,v])=>({...v,id})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ if(D!==D0)return;db=RM;for(const[m,o]of[[ST,n.actions],[AK,n.acks]]){for(const k in m)delete m[k];Object.assign(m,o)}setIN(Object.entries(n.intake).map(([id,v])=>({...v,id})).sort((a,b)=>String(b.date).localeCompare(String(a.date))));
  const g=JSON.stringify([n,!!db]);if(g!==AT.last){AT.last=g;sync()}clearTimeout(pollT);pollT=setTimeout(()=>document.hidden?pollT=setTimeout(pull,30000):pull(),30000)}
 function remote(){const put=async(p,x)=>{await rpc('desk_put',{p_path:p,p_i:x.i,p_c:x.c});await pull()};
  RM={doc:p=>({set:x=>put(p,x),delete:async()=>put(p,await seal(kp(p),{off:1}))}),collection:c=>({add:x=>put(c+'/'+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join(''),x)})};
@@ -349,7 +365,7 @@ function remote(){const put=async(p,x)=>{await rpc('desk_put',{p_path:p,p_i:x.i,
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&RM&&D)pull()});
 async function copyMode(){const D0=D;try{const x=await fetch('data/status.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}),o={actions:{},acks:{},intake:{}};
  for(const k in o)for(const id in x[k]||{}){const v=await unseal(k==='intake'?k:k+'/'+id,x[k][id]);if(v)o[k][id]=v}
- if(D!==D0)return;Object.assign(ST,o.actions);Object.assign(AK,o.acks);IN=Object.entries(o.intake).map(([id,v])=>({...v,id}));SY=x.sync||null;COPY=+x.at||1}catch{COPY=1}sync()}
+ if(D!==D0)return;Object.assign(ST,o.actions);Object.assign(AK,o.acks);setIN(Object.entries(o.intake).map(([id,v])=>({...v,id})));SY=x.sync||null;COPY=+x.at||1}catch{COPY=1}sync()}
 async function connect(){const c=self.claude;if(!c?.use){if(SB.url)return remote();dbTried=true;liveT();return copyMode()}
  if(SB.url){dbTried=true;COPY=2;const D0=D;c.use('db').then(x=>{if(x&&D===D0)subs.push(x.doc('sync/last').onSnapshot(s=>{SY=s.exists?s.data():null;sync()},()=>{}))}).catch(()=>{});return sync()}
  c.use('user').then(async u=>{usr=u;if(!u)return;me=await u.id();canW=await u.can('data.write');people();sync()}).catch(()=>{});
@@ -357,7 +373,7 @@ async function connect(){const c=self.claude;if(!c?.use){if(SB.url)return remote
  const lost=()=>{db=null;sync()},tick0={},D0=D;
  const feed=(col,put)=>subs.push(db.collection(col).onSnapshot(async s=>{const n=tick0[col]=(tick0[col]||0)+1,o={};await Promise.all(s.docs.map(async d=>{const v=await unseal(col==='intake'?'intake':col+'/'+d.id,d.data());if(v)o[d.id]=v}));if(n!==tick0[col]||D!==D0)return;put(o);people();sync()},lost));
  const into=m=>o=>{for(const k in m)delete m[k];Object.assign(m,o)};
- subs.push(db.doc('sync/last').onSnapshot(s=>{if(D!==D0)return;SY=s.exists?s.data():null;sync()},()=>{}));feed('actions',into(ST));feed('acks',into(AK));if(FULL)feed('intake',o=>IN=Object.entries(o).map(([id,v])=>({...v,id})).sort((a,b)=>String(b.date).localeCompare(String(a.date))));sync()}
+ subs.push(db.doc('sync/last').onSnapshot(s=>{if(D!==D0)return;SY=s.exists?s.data():null;sync()},()=>{}));feed('actions',into(ST));feed('acks',into(AK));if(FULL)feed('intake',o=>setIN(Object.entries(o).map(([id,v])=>({...v,id})).sort((a,b)=>String(b.date).localeCompare(String(a.date)))));sync()}
 const ses={get(){try{return JSON.parse(sessionStorage.getItem('cd.k')||'null')}catch{return null}},set(v){try{v?sessionStorage.setItem('cd.k',JSON.stringify(v)):sessionStorage.removeItem('cd.k')}catch{}}};
 async function fold(v,code){const d=v.d;d.rnote={};try{const get=p=>fetch(p).then(r=>{if(!r.ok)throw 0;return r.json()}),ix=await get('data/u/index.json');if(!ix.items.length)return;
  const pk=await crypto.subtle.importKey('pkcs8',ub(v.p),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
@@ -377,7 +393,7 @@ function gerr(m){const e=$('#g-err');e.hidden=!m;e.textContent=m||''}
 async function signin(code,pw,raw){gerr();if(!self.crypto?.subtle)return gerr(t('gC'));const b=$('#g-go');b.disabled=true;b.textContent=t('gW');const alt={CHIEF:'CEO',CEO:'CHIEF'}[code];if(!raw){pw=pw.replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)&15);if(/[\u0621-\u064A]/.test(pw)){b.disabled=false;b.textContent=t('gB');return gerr(t('gK'))}}try{await unlock(code,pw,raw).catch(e=>{if(raw||!alt||e?.net)throw e;return unlock(alt,pw)});$('#g-password').value=''}catch(e){ses.set(null);D=null;if(!raw||e?.net)gerr(t(e?.net?'gE':'gX'))}b.disabled=false;b.textContent=t('gB')}
 $('#gf').addEventListener('submit',e=>{e.preventDefault();signin($('#g-dept').value,$('#g-password').value)});
 $('#g-show').addEventListener('change',e=>{$('#g-password').type=e.target.checked?'text':'password'});
-$('#out').addEventListener('click',()=>{COPY=0;TOK='';RM=null;db=null;clearTimeout(pollT);ses.set(null);subs.forEach(u=>{try{u()}catch{}});subs=[];D=null;R={};ACT=[];KEY={};for(const k in CK)delete CK[k];CC.clear();for(const m of[ST,AK])for(const k in m)delete m[k];IN=[];ME='';q='';$('#q').value='';for(const i of['#main','#tick','#sub','#dlg'])$(i).innerHTML='';document.body.classList.add('locked');$('#g-password').type='password';$('#g-show').checked=false;scrollTo(0,0);$('#g-password').focus()});
+$('#out').addEventListener('click',()=>{COPY=0;TOK='';RM=null;db=null;clearTimeout(pollT);ses.set(null);subs.forEach(u=>{try{u()}catch{}});subs=[];D=null;R={};ACT=[];KEY={};for(const k in CK)delete CK[k];CC.clear();for(const m of[ST,AK])for(const k in m)delete m[k];IN=[];NT=[];ME='';q='';$('#q').value='';for(const i of['#main','#tick','#sub','#dlg'])$(i).innerHTML='';document.body.classList.add('locked');$('#g-password').type='password';$('#g-show').checked=false;scrollTo(0,0);$('#g-password').focus()});
 $('#lang2').addEventListener('click',()=>$('#lang').click());
 {const w=store.get('who');if(DP[w])$('#g-dept').value=w}
 chrome();{const x=ses.get();if(x&&DP[x.c]&&self.crypto?.subtle)signin(x.c,'',ub(x.r))}
